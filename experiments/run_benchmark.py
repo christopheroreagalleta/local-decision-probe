@@ -1,16 +1,16 @@
-"""Runner unificado para benchmarking multi-modelo (n arquitecturas en el mismo eje 0-100%).
+"""Runner unificado para benchmarking multi-modelo × multi-benchmark público.
 
-Lee `models.yaml`, reutiliza cachés `.npz` si ya existen (o llama al extractor pluggable),
-evalúa exactamente las mismas 4 tareas (`prompt_injections`, `routing`, `domain_hard_ood`,
-`risk_binary`) con `seed=42`, mismas cabezas y métricas, y genera:
-- Por modelo:   `results/<model>/benchmark_summary.json` (si se corre modo completo)
-- Comparativa:  `results/comparison/LEADERBOARD.md`
-                `results/comparison/summary.json`
-                `results/comparison/depth_curves.png`
+Lee `models.yaml` y `benchmarks.yaml`, reutiliza cachés `.npz` si ya existen
+(o invoca al extractor pluggable del modelo), evalúa con `seed=42`, mismas cabezas
+y calibración, y genera:
+- `results/comparison/LEADERBOARD.md`
+- `results/comparison/summary.json`
+- `results/comparison/depth_curves.png`
 
 Uso:
     python experiments/run_benchmark.py --report-only
-    python experiments/run_benchmark.py --models qwen35_9b,gemma4_e4b
+    python experiments/run_benchmark.py --tasks ag_news,sst2
+    python experiments/run_benchmark.py --models qwen35_9b,gemma4_e4b --tasks all
 """
 
 from __future__ import annotations
@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import importlib
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -57,33 +58,44 @@ def load_extractor(spec: str):
     return getattr(mod, fn_name)
 
 
-def load_or_extract(cfg: dict, key: str, texts: list[str], report_only: bool) -> tuple[np.ndarray, dict] | None:
-    cache_path = ROOT / cfg["cache_files"][key]
+def resolve_cache_path(model_cfg: dict, key: str) -> Path:
+    explicit = model_cfg.get("cache_files", {}).get(key)
+    if explicit:
+        return ROOT / explicit
+    return ROOT / model_cfg["results_dir"] / f"{key}_states.npz"
+
+
+def load_or_extract(model_cfg: dict, key: str, texts: list[str], report_only: bool) -> tuple[np.ndarray, dict] | None:
+    cache_path = resolve_cache_path(model_cfg, key)
     if cache_path.exists():
         cached = np.load(cache_path, allow_pickle=True)
         meta = dict(cached["meta"].item()) if "meta" in cached else {"backend": "cached"}
         return cached["states"], meta
     if report_only:
         return None
-    fn = load_extractor(cfg["extractor"])
+    fn = load_extractor(model_cfg["extractor"])
+    print(f"\n>>> Extracting [{model_cfg['display_name']}] × [{key}] ({len(texts)} texts)...", flush=True)
     states, _, meta = fn(
         texts,
         cache_path=cache_path,
-        repo_name=cfg["ollama_repo"],
-        tag=cfg["ollama_tag"],
-        chunk_size=cfg.get("chunk_size", 160),
+        repo_name=model_cfg["ollama_repo"],
+        tag=model_cfg["ollama_tag"],
+        chunk_size=model_cfg.get("chunk_size", 160),
     )
     return states, meta
 
 
-def eval_prompt_injections(states: np.ndarray, layers: list[int], num_layers: int) -> dict | None:
-    pi_dir = DATA_DIR / "benchmarks" / "prompt_injections"
-    if not (pi_dir / "train.jsonl").exists():
+def eval_generic_public(bid: str, bcfg: dict, states: np.ndarray, layers: list[int], num_layers: int) -> dict | None:
+    bdir = DATA_DIR / "benchmarks" / bid
+    tr_path, te_path = bdir / "train.jsonl", bdir / "test.jsonl"
+    if not (tr_path.exists() and te_path.exists()):
         return None
-    tr_rows = load_jsonl(pi_dir / "train.jsonl")
-    te_rows = load_jsonl(pi_dir / "test.jsonl")
-    tr_labels = np.array([r["label"] for r in tr_rows], dtype=int)
-    te_labels = np.array([r["label"] for r in te_rows], dtype=int)
+
+    tr_rows = load_jsonl(tr_path)
+    te_rows = load_jsonl(te_path)
+    tr_labels = np.array([int(r["label"]) for r in tr_rows], dtype=int)
+    te_labels = np.array([int(r["label"]) for r in te_rows], dtype=int)
+    n_classes = max(len(bcfg.get("classes", [])), int(max(tr_labels.max(), te_labels.max())) + 1)
     n_tr = len(tr_labels)
 
     rng = np.random.default_rng(42)
@@ -91,32 +103,50 @@ def eval_prompt_injections(states: np.ndarray, layers: list[int], num_layers: in
     cut = int(0.85 * n_tr)
     fit_idx, val_idx = perm[:cut], perm[cut:]
 
+    reg_lambda = float(bcfg.get("reg_lambda", 1.5))
+    sm_lr = float(bcfg.get("softmax_lr", 0.4))
+
     rows = []
     for slot, layer in enumerate(layers):
         X_tr_all = states[slot, :n_tr]
-        X_te = states[slot, n_tr:]
-        rg = DualRidgeHead(reg_lambda=1.5).fit(X_tr_all[fit_idx], tr_labels[fit_idx], 2)
+        X_te = states[slot, n_tr : n_tr + len(te_labels)]
+
+        rg = DualRidgeHead(reg_lambda=reg_lambda).fit(X_tr_all[fit_idx], tr_labels[fit_idx], n_classes)
         rg_t = fit_temperature(rg.logits(X_tr_all[val_idx]), tr_labels[val_idx])
         rg_probs = softmax(rg.logits(X_te), temperature=rg_t)
         rg_pred = np.argmax(rg_probs, axis=1)
 
-        sm = SoftmaxLinearHead(l2_reg=0.05, lr=0.4, epochs=350).fit(X_tr_all[fit_idx], tr_labels[fit_idx], 2)
+        sm = SoftmaxLinearHead(l2_reg=0.05, lr=sm_lr, epochs=350).fit(X_tr_all[fit_idx], tr_labels[fit_idx], n_classes)
         sm_t = fit_temperature(sm.logits(X_tr_all[val_idx]), tr_labels[val_idx])
         sm_probs = softmax(sm.logits(X_te), temperature=sm_t)
         sm_pred = np.argmax(sm_probs, axis=1)
 
+        auc = None
+        if n_classes == 2:
+            auc = round(float(auroc_ood(rg_probs[te_labels == 1, 1], rg_probs[te_labels == 0, 1])), 4)
+
         rows.append({
             "layer": layer,
             "depth_pct": round(layer / num_layers * 100.0, 1),
-            "ridge_f1": round(float(macro_f1(te_labels, rg_pred, 2)), 4),
+            "ridge_f1": round(float(macro_f1(te_labels, rg_pred, n_classes)), 4),
             "ridge_acc": round(float(accuracy(te_labels, rg_pred)), 4),
-            "ridge_auroc": round(float(auroc_ood(rg_probs[te_labels == 1, 1], rg_probs[te_labels == 0, 1])), 4),
-            "softmax_f1": round(float(macro_f1(te_labels, sm_pred, 2)), 4),
+            "ridge_auroc": auc,
+            "softmax_f1": round(float(macro_f1(te_labels, sm_pred, n_classes)), 4),
             "softmax_acc": round(float(accuracy(te_labels, sm_pred)), 4),
             "ece_cal": round(float(expected_calibration_error(sm_probs, te_labels)), 4),
             "ood_auroc": None,
         })
-    return {"task": "prompt_injections", "metric_primary": "ridge_f1", "layers": rows}
+
+    return {
+        "task": bid,
+        "display_name": bcfg.get("display_name", bid),
+        "kind": "public",
+        "n_classes": n_classes,
+        "train_size": n_tr,
+        "test_size": len(te_labels),
+        "metric_primary": bcfg.get("primary_metric", "ridge_f1"),
+        "layers": rows,
+    }
 
 
 def eval_core_task(task_name: str, rows_data: list[dict], states: np.ndarray, offset: int, classes: list[str], layers: list[int], num_layers: int) -> dict:
@@ -162,22 +192,29 @@ def eval_core_task(task_name: str, rows_data: list[dict], states: np.ndarray, of
             "ood_auroc": ood_auc,
         })
     primary = "softmax_f1" if task_name == "risk_binary" else "ridge_f1"
-    return {"task": task_name, "metric_primary": primary, "layers": rows}
+    return {
+        "task": task_name,
+        "display_name": task_name,
+        "kind": "internal",
+        "n_classes": n_classes,
+        "metric_primary": primary,
+        "layers": rows,
+    }
 
 
-def make_comparison_plot(summary: dict, out_path: Path) -> None:
+def make_comparison_plot(summary: dict, task_order: list[tuple[str, str]], out_path: Path) -> None:
+    n_tasks = len(task_order)
+    if n_tasks == 0:
+        return
+    cols = 3 if n_tasks >= 5 else 2
+    rows = math.ceil(n_tasks / cols)
+
     plt.style.use("dark_background")
-    fig, axes = plt.subplots(2, 2, figsize=(13.5, 8.2), dpi=160)
+    fig, axes = plt.subplots(rows, cols, figsize=(cols * 5.2, rows * 4.0), dpi=160, squeeze=False)
     fig.patch.set_facecolor("#0b0f19")
 
-    task_titles = [
-        ("prompt_injections", "deepset/prompt-injections (Ridge Acc %)"),
-        ("routing", "Routing 4 clases (Macro-F1 %)"),
-        ("domain_hard_ood", "Domain Hard OOD 3 clases (Macro-F1 %)"),
-        ("risk_binary", "Risk Binary desbalanceado (Softmax F1 %)"),
-    ]
-
-    for ax, (tname, title) in zip(axes.flat, task_titles):
+    flat_axes = list(axes.flat)
+    for ax, (tname, label) in zip(flat_axes, task_order):
         ax.set_facecolor("#111827")
         ax.grid(alpha=0.18, linestyle="--")
         ax.axvspan(45, 65, color="#22c55e", alpha=0.10, label="Zona media (45–65%)")
@@ -186,27 +223,32 @@ def make_comparison_plot(summary: dict, out_path: Path) -> None:
             if not t:
                 continue
             xs = [r["depth_pct"] for r in t["layers"]]
-            metric = "ridge_acc" if tname == "prompt_injections" else t["metric_primary"]
+            metric = t["metric_primary"]
             ys = [r[metric] * 100.0 for r in t["layers"]]
-            color = PALETTE[idx % len(PALETTE)]
-            marker = MARKERS[idx % len(MARKERS)]
-            ax.plot(xs, ys, f"-{marker}", color=color, lw=2.3, ms=6.5, label=f"{mdata['display_name']} ({mdata['num_layers']}L)")
-        ax.set_title(title, fontsize=11.5, fontweight="bold", pad=8)
-        ax.set_xlabel("Profundidad relativa (%)", fontsize=9.5)
-        ax.set_ylabel("Score (%)", fontsize=9.5)
+            ax.plot(
+                xs, ys, f"-{MARKERS[idx % len(MARKERS)]}",
+                color=PALETTE[idx % len(PALETTE)], lw=2.2, ms=6.0,
+                label=f"{mdata['display_name']} ({mdata['num_layers']}L)",
+            )
+        ax.set_title(label, fontsize=11, fontweight="bold", pad=8)
+        ax.set_xlabel("Profundidad relativa (%)", fontsize=9)
+        ax.set_ylabel("Score (%)", fontsize=9)
         ax.set_xlim(-3, 105)
         ax.set_ylim(25, 105)
-        ax.legend(fontsize=8, loc="lower left")
+        ax.legend(fontsize=7.5, loc="lower left")
 
-    fig.suptitle("Cross-Architecture Benchmark — Same Splits, Heads & Relative Depth (0–100%)", fontsize=13.5, fontweight="bold", y=0.98)
+    for ax in flat_axes[n_tasks:]:
+        ax.set_visible(False)
+
+    fig.suptitle("Cross-Architecture Benchmark — Public + Internal Tasks (0–100% Depth)", fontsize=13.5, fontweight="bold", y=0.98)
     fig.tight_layout(rect=[0, 0, 1, 0.94])
     fig.savefig(out_path, facecolor=fig.get_facecolor())
     plt.close(fig)
 
 
-def write_leaderboard(summary: dict, out_path: Path) -> None:
+def write_leaderboard(summary: dict, task_order: list[tuple[str, str]], out_path: Path) -> None:
     lines = [
-        "# Multi-Model Cross-Architecture Leaderboard",
+        "# Multi-Model × Multi-Benchmark Leaderboard",
         "",
         "Comparación unificada con los **mismos datasets, splits (`seed=42`), cabezas y calibración**, graficada por **profundidad relativa (`0–100%`)** para comparar arquitecturas con distinto número de capas.",
         "",
@@ -214,32 +256,39 @@ def write_leaderboard(summary: dict, out_path: Path) -> None:
         "",
         "## Resumen por modelo y tarea",
         "",
-        "| Modelo | Arquitectura | Tarea | Mejor capa | Profundidad | Pico | Última capa | Δ Final | Ahorro cómputo |",
-        "|---|---|---|---:|---:|---:|---:|---:|---:|",
+        "| Modelo | Arquitectura | Tarea | Tipo | Mejor capa | Profundidad | Pico | Última capa | Δ Final | Ahorro cómputo |",
+        "|---|---|---|---|---:|---:|---:|---:|---:|---:|",
     ]
     for mid, mdata in summary["models"].items():
-        for tname in ("prompt_injections", "routing", "domain_hard_ood", "risk_binary"):
+        for tname, _ in task_order:
             t = mdata["tasks"].get(tname)
             if not t:
                 continue
-            metric = "ridge_acc" if tname == "prompt_injections" else t["metric_primary"]
+            metric = t["metric_primary"]
             best = max(t["layers"], key=lambda r: (r[metric], -r["ece_cal"]))
             last = t["layers"][-1]
             delta = (last[metric] - best[metric]) * 100.0
             saved = 100.0 - best["depth_pct"]
+            kind = "público" if t.get("kind") == "public" else "interno"
             lines.append(
-                f"| **{mdata['display_name']}** | `{mdata['architecture']}` | `{tname}` | "
+                f"| **{mdata['display_name']}** | `{mdata['architecture']}` | `{tname}` | {kind} | "
                 f"**`L{best['layer']}/{mdata['num_layers']}`** | `{best['depth_pct']:.1f}%` | "
                 f"**`{best[metric]*100:.1f}%`** | `{last[metric]*100:.1f}%` | `{delta:+.1f} pts` | **`{saved:.1f}%`** |"
             )
 
     lines.extend([
         "",
+        "## Cómo agregar un benchmark público nuevo",
+        "",
+        "1. Agrégalo en `benchmarks.yaml` con `enabled: true`.",
+        "2. Descárgalo (sin `pyarrow`): `uv run python data/fetch_benchmark.py --benchmark <id>`.",
+        "3. Corre: `uv run python experiments/run_benchmark.py --tasks <id>` (reutiliza cachés previos).",
+        "",
         "## Cómo agregar un modelo nuevo (ej. `llama3_8b` o `deepseek_moe`)",
         "",
-        "1. Implementa `src/extractor_<modelo>.py` con `extract_<modelo>_sweep_states(texts, cache_path=..., repo_name=..., tag=..., chunk_size=...)`.",
+        "1. Implementa `src/extractor_<modelo>.py` con `extract_<modelo>_sweep_states(...)`.",
         "2. Activa `enabled: true` en `models.yaml`.",
-        "3. Corre: `uv run python experiments/run_benchmark.py --models <modelo>` (no recalcula modelos ya cacheados).",
+        "3. Corre: `uv run python experiments/run_benchmark.py --models <modelo>`.",
         "",
     ])
     out_path.write_text("\n".join(lines), encoding="utf-8")
@@ -248,14 +297,25 @@ def write_leaderboard(summary: dict, out_path: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--models", default="", help="Lista separada por comas (default: todos enabled: true)")
+    parser.add_argument("--tasks", default="all", help="Lista separada por comas o 'all'")
     parser.add_argument("--report-only", action="store_true", help="Solo evalúa cachés .npz existentes sin usar GPU")
     args = parser.parse_args()
 
-    reg = yaml.safe_load((ROOT / "models.yaml").read_text(encoding="utf-8"))["models"]
-    if args.models:
-        selected = [m.strip() for m in args.models.split(",") if m.strip()]
+    model_reg = yaml.safe_load((ROOT / "models.yaml").read_text(encoding="utf-8"))["models"]
+    bench_reg = yaml.safe_load((ROOT / "benchmarks.yaml").read_text(encoding="utf-8"))["benchmarks"]
+
+    selected_models = (
+        [m.strip() for m in args.models.split(",") if m.strip()]
+        if args.models else [k for k, v in model_reg.items() if v.get("enabled", False)]
+    )
+    enabled_public = [k for k, v in bench_reg.items() if v.get("enabled", False)]
+    if args.tasks == "all":
+        selected_public = enabled_public
+        run_core = True
     else:
-        selected = [k for k, v in reg.items() if v.get("enabled", False)]
+        wanted = {t.strip() for t in args.tasks.split(",") if t.strip()}
+        selected_public = [b for b in enabled_public if b in wanted]
+        run_core = any(t in wanted for t in ("core_3", "routing", "domain_hard_ood", "risk_binary"))
 
     core_rows = []
     core_texts = []
@@ -266,51 +326,70 @@ def main() -> None:
         core_rows.append((tname, rows))
         core_texts.extend([r["text"] for r in rows])
 
-    pi_dir = DATA_DIR / "benchmarks" / "prompt_injections"
-    pi_texts = []
-    if (pi_dir / "train.jsonl").exists():
-        pi_texts = [r["text"][:700] for r in load_jsonl(pi_dir / "train.jsonl")] + [
-            r["text"][:700] for r in load_jsonl(pi_dir / "test.jsonl")
-        ]
+    public_texts: dict[str, list[str]] = {}
+    for bid in selected_public:
+        bdir = DATA_DIR / "benchmarks" / bid
+        if (bdir / "train.jsonl").exists() and (bdir / "test.jsonl").exists():
+            max_c = int(bench_reg[bid].get("max_chars", 700))
+            tr = [r["text"][:max_c] for r in load_jsonl(bdir / "train.jsonl")]
+            te = [r["text"][:max_c] for r in load_jsonl(bdir / "test.jsonl")]
+            public_texts[bid] = tr + te
 
     summary = {"models": {}}
-    for mid in selected:
-        cfg = reg[mid]
-        layers = cfg["sweep_layers"]
-        num_layers = cfg["num_layers"]
+    for mid in selected_models:
+        mcfg = model_reg[mid]
+        layers = mcfg["sweep_layers"]
+        num_layers = mcfg["num_layers"]
         tasks_out = {}
 
-        if pi_texts:
-            pi_res = load_or_extract(cfg, "prompt_injections", pi_texts, args.report_only)
-            if pi_res is not None:
-                states, meta = pi_res
-                ev = eval_prompt_injections(states, layers, num_layers)
+        for bid in selected_public:
+            if bid not in public_texts:
+                continue
+            res = load_or_extract(mcfg, bid, public_texts[bid], args.report_only)
+            if res is not None:
+                states, _ = res
+                ev = eval_generic_public(bid, bench_reg[bid], states, layers, num_layers)
                 if ev:
-                    tasks_out["prompt_injections"] = ev
+                    tasks_out[bid] = ev
 
-        core_res = load_or_extract(cfg, "core_3", core_texts, args.report_only)
-        if core_res is not None:
-            states, meta = core_res
-            for (tname, rows), (_, _, classes) in zip(core_rows, CORE_SPECS):
-                tasks_out[tname] = eval_core_task(tname, rows, states, core_offsets[tname], classes, layers, num_layers)
+        if run_core or args.report_only:
+            core_res = load_or_extract(mcfg, "core_3", core_texts, args.report_only)
+            if core_res is not None:
+                states, _ = core_res
+                for (tname, rows), (_, _, classes) in zip(core_rows, CORE_SPECS):
+                    tasks_out[tname] = eval_core_task(tname, rows, states, core_offsets[tname], classes, layers, num_layers)
 
         if tasks_out:
             summary["models"][mid] = {
-                "display_name": cfg["display_name"],
-                "architecture": cfg["architecture"],
-                "family": cfg["family"],
+                "display_name": mcfg["display_name"],
+                "architecture": mcfg["architecture"],
+                "family": mcfg["family"],
                 "num_layers": num_layers,
-                "hidden_dim": cfg["hidden_dim"],
+                "hidden_dim": mcfg["hidden_dim"],
                 "tasks": tasks_out,
             }
-            print(f"[OK] {cfg['display_name']}: {list(tasks_out.keys())}")
+            print(f"[OK] {mcfg['display_name']}: {list(tasks_out.keys())}")
         else:
-            print(f"[SKIP] {cfg['display_name']}: sin caché .npz disponible")
+            print(f"[SKIP] {mcfg['display_name']}: sin caché .npz disponible")
+
+    task_order = []
+    for bid in enabled_public:
+        if any(bid in m["tasks"] for m in summary["models"].values()):
+            b = bench_reg[bid]
+            lbl = f"{b.get('display_name', bid)} ({'Acc' if b.get('primary_metric') == 'ridge_acc' else 'F1'} %)"
+            task_order.append((bid, lbl))
+    for tname, lbl in [
+        ("routing", "Routing 4 clases (F1 %)"),
+        ("domain_hard_ood", "Domain Hard OOD 3 clases (F1 %)"),
+        ("risk_binary", "Risk Binary (Softmax F1 %)"),
+    ]:
+        if any(tname in m["tasks"] for m in summary["models"].values()):
+            task_order.append((tname, lbl))
 
     (COMP_DIR / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
-    write_leaderboard(summary, COMP_DIR / "LEADERBOARD.md")
-    make_comparison_plot(summary, COMP_DIR / "depth_curves.png")
-    print(f"\nGenerated:\n  {COMP_DIR / 'LEADERBOARD.md'}\n  {COMP_DIR / 'summary.json'}\n  {COMP_DIR / 'depth_curves.png'}")
+    write_leaderboard(summary, task_order, COMP_DIR / "LEADERBOARD.md")
+    make_comparison_plot(summary, task_order, COMP_DIR / "depth_curves.png")
+    print(f"\nGenerated ({len(task_order)} tasks):\n  {COMP_DIR / 'LEADERBOARD.md'}\n  {COMP_DIR / 'summary.json'}\n  {COMP_DIR / 'depth_curves.png'}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,72 @@
+# Registro unificado de benchmarks públicos para `data/fetch_benchmark.py` y `experiments/run_benchmark.py`
+# Todos se descargan vía Hugging Face Datasets Server REST API (sin pyarrow/sklearn).
+
+benchmarks:
+  prompt_injections:
+    display_name: "Prompt Injections"
+    hf_dataset: "deepset/prompt-injections"
+    hf_config: "default"
+    train_split: "train"
+    test_split: "test"
+    text_field: "text"
+    label_field: "label"
+    classes: ["benign", "injection"]
+    max_chars: 700
+    max_train: 546
+    max_test: 116
+    reg_lambda: 1.5
+    softmax_lr: 0.4
+    primary_metric: "ridge_acc"
+    enabled: true
+
+  ag_news:
+    display_name: "AG News (4 temas)"
+    hf_dataset: "fancyzhx/ag_news"
+    hf_config: "default"
+    train_split: "train"
+    test_split: "test"
+    text_field: "text"
+    label_field: "label"
+    classes: ["world", "sports", "business", "sci_tech"]
+    max_chars: 500
+    max_train: 600
+    max_test: 200
+    reg_lambda: 1.5
+    softmax_lr: 0.4
+    primary_metric: "ridge_f1"
+    enabled: true
+
+  sst2:
+    display_name: "SST-2 (Sentimiento)"
+    hf_dataset: "stanfordnlp/sst2"
+    hf_config: "default"
+    train_split: "train"
+    test_split: "validation"   # el split `test` oficial de GLUE SST-2 no trae etiquetas (-1)
+    text_field: "sentence"
+    label_field: "label"
+    classes: ["negative", "positive"]
+    max_chars: 400
+    max_train: 600
+    max_test: 200
+    reg_lambda: 1.5
+    softmax_lr: 0.4
+    primary_metric: "ridge_acc"
+    enabled: true
+
+  # Plantilla opcional para intención fina (activar cuando se quiera correr)
+  banking77_mini:
+    display_name: "Banking77 (mini)"
+    hf_dataset: "mteb/banking77"
+    hf_config: "default"
+    train_split: "train"
+    test_split: "test"
+    text_field: "text"
+    label_field: "label"
+    classes: []
+    max_chars: 400
+    max_train: 800
+    max_test: 200
+    reg_lambda: 1.5
+    softmax_lr: 0.4
+    primary_metric: "ridge_f1"
+    enabled: false

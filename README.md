@@ -6,20 +6,25 @@ Todos los extractores y resultados están **separados por modelo** (`results/` p
 
 ## Replicación entre arquitecturas — `n` modelos en el mismo eje (`0–100%`)
 
-- **Leaderboard global (4 tareas × `n` modelos):** **[`results/comparison/LEADERBOARD.md`](results/comparison/LEADERBOARD.md)**
-- **Registro de modelos (`Qwen 3.5`, `Gemma 4`, plantillas listas para `Llama 3` y `DeepSeek MoE`):** [`models.yaml`](models.yaml)
-- **Correr o regenerar la comparativa:**
+- **Leaderboard global (6 tareas: 3 públicas + 3 internas × `n` modelos):** **[`results/comparison/LEADERBOARD.md`](results/comparison/LEADERBOARD.md)**
+- **Registro de modelos (`models.yaml`) y benchmarks (`benchmarks.yaml`)** — plantillas listas para `Llama 3`, `DeepSeek MoE` y `Banking77`.
+- **Reproducir o extender:**
   ```bash
-  uv run python experiments/run_benchmark.py --report-only            # usa cachés .npz existentes
-  uv run python experiments/run_benchmark.py --models llama3_8b       # agrega un modelo nuevo sin recalcular los demás
+  uv run python data/fetch_benchmark.py --benchmark <id>            # REST API, sin pyarrow
+  uv run python experiments/run_benchmark.py --report-only          # solo cachés .npz existentes
+  uv run python experiments/run_benchmark.py --tasks ag_news,sst2   # corre solo benchmarks nuevos
   ```
 
 ![Curvas comparativas por profundidad relativa](results/comparison/depth_curves.png)
 
-| Modelo | Arquitectura | Mejor capa | Profundidad | Ridge Acc | Macro-F1 | AUROC | Última capa |
-|---|---|---|---:|---:|---:|---:|---:|
-| **Qwen 3.5 9B** | `32`L, híbrido SSM + SwiGLU (`4096-D`) | **`L20`** | **`62.5%`** | **`98.3%`** | **`0.983`** | **`0.999`** | `95.7%` (`L32`) |
-| **Gemma 4 E4B** | `42`L, SWA/Global Attn + GeGLU + `PLE` (`2560-D`) | **`L24`** | **`57.1%`** | **`95.7%`** | **`0.957`** | **`0.998`** | **`80.2%` (`L42`, `-15.5 pts`)** |
+| Tarea | Tipo | Qwen 3.5 9B (`32L`) | Gemma 4 E4B (`42L`) | Hallazgo clave |
+|---|---|---|---|---|
+| `prompt_injections` | público | **`L20` `98.3%`** (`L32`: `95.7%`) | **`L24` `95.7%`** (`L42`: `80.2%`) | Pico medio en ambos; Gemma cae **`-15.5 pts`** al final |
+| `sst2` (sentimiento) | público | **`L16` `89.5%`** (`L32`: `85.0%`) | **`L24` `87.0%`** (`L42`: `56.5%`) | Gemma se desploma **`-30.5 pts`** al final |
+| `ag_news` (4 temas) | público | **`L32` `87.5%`** *(no cae)* | `L6` `66.8%` (`L42`: `56.8%`) | **Contraejemplo real:** temas de vocabulario se benefician de `L32` en Qwen |
+| `routing` (4 clases) | interno | **`L20` `95.8%`** (`L32`: `75.1%`) | **`L24` `91.6%`** (`L42`: `75.1%`) | Pico medio claro en ambos (`-16.5` a `-20.7 pts` al final) |
+| `domain_hard_ood` | interno | `L32` `100.0%` | **`L24` `100.0%`** (`L42`: `78.2%`) | Gemma cae **`-21.8 pts`** al final |
+| `risk_binary` | interno | **`L20` `90.6%`** (`L32`: `90.6%`) | **`L18` `100.0%`** (`L42`: `77.1%`) | Gemma cae **`-22.9 pts`** al final |
 
 ## Resultados por modelo
 
