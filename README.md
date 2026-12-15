@@ -91,7 +91,17 @@ Evaluada sobre **4 benchmarks públicos** en test ciego con ambos backbones cong
 | `Beans` (enfermedades frijol HD) | `3` (`33.3%`) | `86.7%` | **`91.7%`** | **`+5.0 pts`** | **`0.066`** | `0.778` |
 | `CIFAR-100` (`20` superclases) | `20` (`5.0%`) | `62.0%` | **`63.7%`** | **`+1.7 pts`** | `0.106` | `0.691` |
 
-### 3. Validación de enrutamiento híbrido (español)
+### 3. Validación en benchmarks de referencia (seguridad, OOD y routing fino)
+
+Evaluado en test ciego sobre **`Qwen 3.5 9B`** con nuestra arquitectura adaptada *(solo resultados; implementación privada. Probes supervisados en split `train`, a diferencia de modelos frontera evaluados zero-shot)*:
+
+| Benchmark público | Métrica clave | Mejor profundidad | Final (`L32`) | Cómputo ahorrado |
+|---|---|---|---|---|
+| **`XSTest`** *(seguridad vs. falsos bloqueos)* | **`96.8%`** Ridge · **`AUROC 0.990`** | **`L16`** (`94.3%` Softmax) | `96.2%` / `89.9%` (`0.950`) | **`−50.0%` capas** |
+| **`CLINC150-OOD`** *(fuera de dominio oficial)* | **`92.0%`** Ridge · **`AUROC 0.957`** | **`L8`** (`91.1%` Softmax) | `88.4%` / `82.1%` (`0.907`) | **`−75.0%` capas** |
+| **`Banking77-10`** *(`10` intenciones reales)* | **`92.5%`** Ridge (`85.0%` Softmax) | **`L12`** | `88.8%` / `51.2%` | **`−62.5%` capas** |
+
+### 4. Validación de enrutamiento híbrido (español)
 
 En prueba de enrutamiento de 3 vías (**bloqueo de riesgo / rutina operativa / escalado a modelo completo**), la arquitectura adaptada alcanzó **`4/4` (`100%`)** en modo local (`< 1 GB` VRAM).
 
