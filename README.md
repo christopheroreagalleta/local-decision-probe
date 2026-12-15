@@ -71,6 +71,32 @@ uv run python scripts/run_benchmark.py --models gemma4_e4b --tasks sst2
 
 ---
 
+## Fase 2 — Exploración Multimodal y Arquitectura Adaptada (solo resultados)
+
+> *(Nota: los detalles de implementación de la arquitectura modular adaptada se mantienen privados por ahora; aquí solo se reportan los resultados en benchmarks públicos.)*
+
+### 1. Encoder de visión de Gemma 4 E4B (`gemma4v`, sin texto)
+
+- **Sintético (`4` tareas):** [`results/gemma4_vision/vision_depth_curves.png`](results/gemma4_vision/vision_depth_curves.png) — los rasgos simples se resuelven en capas tempranas; geometría global requiere mayor profundidad.
+- **Fotos reales (`CIFAR-10`, `10` clases, azar `10%`):** [`results/gemma4_vision/cifar10_depth_curve.png`](results/gemma4_vision/cifar10_depth_curve.png) — pico en capas intermedias-altas (`37.0%` sin el backbone de texto).
+
+### 2. Arquitectura modular adaptada (visión congelada + decisión intermedia + salida estructurada)
+
+Evaluada sobre **4 benchmarks públicos** en test ciego con ambos backbones congelados y **`< 1 GB` de VRAM pico**:
+
+| Benchmark (test ciego) | Clases (azar) | Baseline visual solo | **Arquitectura adaptada** | Δ | `ECE` | `OOD` AUROC |
+|---|---|---|---|---|---|---|
+| `CIFAR-10` (fotos `32×32`) | `10` (`10.0%`) | `63.0%` | **`66.0%`** | **`+3.0 pts`** | — | — |
+| `Fashion-MNIST` (ropa gris) | `10` (`10.0%`) | **`84.5%`** | `84.0%` | `-0.5 pts` | `0.108` | **`0.943`** |
+| `Beans` (enfermedades frijol HD) | `3` (`33.3%`) | `86.7%` | **`91.7%`** | **`+5.0 pts`** | **`0.066`** | `0.778` |
+| `CIFAR-100` (`20` superclases) | `20` (`5.0%`) | `62.0%` | **`63.7%`** | **`+1.7 pts`** | `0.106` | `0.691` |
+
+### 3. Validación de enrutamiento híbrido (español)
+
+En prueba de enrutamiento de 3 vías (**bloqueo de riesgo / rutina operativa / escalado a modelo completo**), la arquitectura adaptada alcanzó **`4/4` (`100%`)** en modo local (`< 1 GB` VRAM).
+
+---
+
 ## Repositorio hermano y modelos publicados
 
 - **Radiografía capa por capa de Qwen 3.5:** [`christopherorea/qwen35-gguf-layer-flow`](https://github.com/christopherorea/qwen35-gguf-layer-flow) (`src/`, `docs/`, `datos/`).
