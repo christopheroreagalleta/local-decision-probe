@@ -1,0 +1,268 @@
+{
+  "model": "Gemma 4 E4B Vision (gemma4v, BF16/F32, 16L, 768-D -> proj 2560-D)",
+  "sweep_layers": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16
+  ],
+  "n_per_task": 400,
+  "split": "240 train / 80 val / 80 test (stratified, seed=42)",
+  "tasks": {
+    "shapes_4": {
+      "L0": {
+        "softmax_acc": 0.2875,
+        "ridge_acc": 0.275,
+        "mean_l2_norm": 14.213
+      },
+      "L2": {
+        "softmax_acc": 0.4,
+        "ridge_acc": 0.4,
+        "mean_l2_norm": 89.132
+      },
+      "L4": {
+        "softmax_acc": 0.4125,
+        "ridge_acc": 0.4625,
+        "mean_l2_norm": 165.52
+      },
+      "L6": {
+        "softmax_acc": 0.4375,
+        "ridge_acc": 0.4375,
+        "mean_l2_norm": 468.662
+      },
+      "L8": {
+        "softmax_acc": 0.45,
+        "ridge_acc": 0.45,
+        "mean_l2_norm": 591.287
+      },
+      "L10": {
+        "softmax_acc": 0.45,
+        "ridge_acc": 0.4625,
+        "mean_l2_norm": 676.322
+      },
+      "L12": {
+        "softmax_acc": 0.5375,
+        "ridge_acc": 0.5375,
+        "mean_l2_norm": 855.714
+      },
+      "L14": {
+        "softmax_acc": 0.55,
+        "ridge_acc": 0.5875,
+        "mean_l2_norm": 1008.907
+      },
+      "L16": {
+        "softmax_acc": 0.575,
+        "ridge_acc": 0.7375,
+        "mean_l2_norm": 991.648
+      },
+      "proj": {
+        "softmax_acc": 0.5875,
+        "ridge_acc": 0.7625,
+        "mean_l2_norm": 37.087
+      }
+    },
+    "orientation_hv": {
+      "L0": {
+        "softmax_acc": 0.425,
+        "ridge_acc": 0.45,
+        "mean_l2_norm": 39.409
+      },
+      "L2": {
+        "softmax_acc": 1.0,
+        "ridge_acc": 1.0,
+        "mean_l2_norm": 91.246
+      },
+      "L4": {
+        "softmax_acc": 1.0,
+        "ridge_acc": 1.0,
+        "mean_l2_norm": 169.097
+      },
+      "L6": {
+        "softmax_acc": 1.0,
+        "ridge_acc": 1.0,
+        "mean_l2_norm": 474.843
+      },
+      "L8": {
+        "softmax_acc": 1.0,
+        "ridge_acc": 1.0,
+        "mean_l2_norm": 583.86
+      },
+      "L10": {
+        "softmax_acc": 1.0,
+        "ridge_acc": 1.0,
+        "mean_l2_norm": 647.894
+      },
+      "L12": {
+        "softmax_acc": 1.0,
+        "ridge_acc": 1.0,
+        "mean_l2_norm": 823.36
+      },
+      "L14": {
+        "softmax_acc": 1.0,
+        "ridge_acc": 1.0,
+        "mean_l2_norm": 971.146
+      },
+      "L16": {
+        "softmax_acc": 1.0,
+        "ridge_acc": 1.0,
+        "mean_l2_norm": 1083.784
+      },
+      "proj": {
+        "softmax_acc": 1.0,
+        "ridge_acc": 1.0,
+        "mean_l2_norm": 40.199
+      }
+    },
+    "quadrant_4": {
+      "L0": {
+        "softmax_acc": 0.1875,
+        "ridge_acc": 0.2125,
+        "mean_l2_norm": 11.875
+      },
+      "L2": {
+        "softmax_acc": 0.2375,
+        "ridge_acc": 0.25,
+        "mean_l2_norm": 89.013
+      },
+      "L4": {
+        "softmax_acc": 0.2,
+        "ridge_acc": 0.2125,
+        "mean_l2_norm": 164.526
+      },
+      "L6": {
+        "softmax_acc": 0.2625,
+        "ridge_acc": 0.275,
+        "mean_l2_norm": 467.498
+      },
+      "L8": {
+        "softmax_acc": 0.25,
+        "ridge_acc": 0.25,
+        "mean_l2_norm": 593.745
+      },
+      "L10": {
+        "softmax_acc": 0.25,
+        "ridge_acc": 0.25,
+        "mean_l2_norm": 680.309
+      },
+      "L12": {
+        "softmax_acc": 0.2875,
+        "ridge_acc": 0.2875,
+        "mean_l2_norm": 854.384
+      },
+      "L14": {
+        "softmax_acc": 0.2875,
+        "ridge_acc": 0.3,
+        "mean_l2_norm": 994.979
+      },
+      "L16": {
+        "softmax_acc": 0.3,
+        "ridge_acc": 0.25,
+        "mean_l2_norm": 954.355
+      },
+      "proj": {
+        "softmax_acc": 0.2625,
+        "ridge_acc": 0.25,
+        "mean_l2_norm": 36.55
+      }
+    },
+    "count_bin": {
+      "L0": {
+        "softmax_acc": 0.65,
+        "ridge_acc": 0.7375,
+        "mean_l2_norm": 12.344
+      },
+      "L2": {
+        "softmax_acc": 1.0,
+        "ridge_acc": 1.0,
+        "mean_l2_norm": 91.224
+      },
+      "L4": {
+        "softmax_acc": 1.0,
+        "ridge_acc": 1.0,
+        "mean_l2_norm": 167.823
+      },
+      "L6": {
+        "softmax_acc": 1.0,
+        "ridge_acc": 1.0,
+        "mean_l2_norm": 472.688
+      },
+      "L8": {
+        "softmax_acc": 1.0,
+        "ridge_acc": 1.0,
+        "mean_l2_norm": 592.328
+      },
+      "L10": {
+        "softmax_acc": 1.0,
+        "ridge_acc": 1.0,
+        "mean_l2_norm": 677.883
+      },
+      "L12": {
+        "softmax_acc": 1.0,
+        "ridge_acc": 1.0,
+        "mean_l2_norm": 848.896
+      },
+      "L14": {
+        "softmax_acc": 1.0,
+        "ridge_acc": 1.0,
+        "mean_l2_norm": 991.972
+      },
+      "L16": {
+        "softmax_acc": 1.0,
+        "ridge_acc": 1.0,
+        "mean_l2_norm": 973.326
+      },
+      "proj": {
+        "softmax_acc": 1.0,
+        "ridge_acc": 1.0,
+        "mean_l2_norm": 38.016
+      }
+    }
+  },
+  "average": {
+    "L0": {
+      "softmax_acc": 0.3875,
+      "ridge_acc": 0.4188
+    },
+    "L2": {
+      "softmax_acc": 0.6594,
+      "ridge_acc": 0.6625
+    },
+    "L4": {
+      "softmax_acc": 0.6531,
+      "ridge_acc": 0.6687
+    },
+    "L6": {
+      "softmax_acc": 0.675,
+      "ridge_acc": 0.6781
+    },
+    "L8": {
+      "softmax_acc": 0.675,
+      "ridge_acc": 0.675
+    },
+    "L10": {
+      "softmax_acc": 0.675,
+      "ridge_acc": 0.6781
+    },
+    "L12": {
+      "softmax_acc": 0.7063,
+      "ridge_acc": 0.7063
+    },
+    "L14": {
+      "softmax_acc": 0.7094,
+      "ridge_acc": 0.7219
+    },
+    "L16": {
+      "softmax_acc": 0.7188,
+      "ridge_acc": 0.7469
+    },
+    "proj": {
+      "softmax_acc": 0.7125,
+      "ridge_acc": 0.7531
+    }
+  }
+}
