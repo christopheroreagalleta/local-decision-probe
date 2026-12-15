@@ -1,0 +1,131 @@
+{
+  "elapsed_seconds": 157.53,
+  "meta": {
+    "backend": "PyTorch CUDA (NVIDIA GeForce RTX 5050 Laptop GPU)",
+    "cuda_version": "12.8",
+    "gpu_compute_total_ms": 88729.8,
+    "gpu_compute_ms_per_text_l24": 66.1,
+    "gpu_compute_ms_per_text_l32": 88.55,
+    "peak_vram_mb": 3970.8
+  },
+  "n_texts": 1002,
+  "layers": [
+    {
+      "layer": 0,
+      "anomaly_f1": 0.4881,
+      "anomaly_auroc": 0.5,
+      "anomaly_ece_cal": 0.0007,
+      "r2_riesgo": -0.2397,
+      "r2_complejidad": -0.1183,
+      "r2_impacto": -0.4109,
+      "mae_3": 0.1793,
+      "vec16_cosine": 0.9993,
+      "phi_scale": 0.9712,
+      "valid_inside_phi_pct": 84.4
+    },
+    {
+      "layer": 4,
+      "anomaly_f1": 0.5066,
+      "anomaly_auroc": 0.5266,
+      "anomaly_ece_cal": 0.0084,
+      "r2_riesgo": 0.1003,
+      "r2_complejidad": 0.1168,
+      "r2_impacto": 0.1251,
+      "mae_3": 0.1561,
+      "vec16_cosine": 0.9993,
+      "phi_scale": 0.9357,
+      "valid_inside_phi_pct": 90.8
+    },
+    {
+      "layer": 8,
+      "anomaly_f1": 0.5471,
+      "anomaly_auroc": 0.5721,
+      "anomaly_ece_cal": 0.0217,
+      "r2_riesgo": 0.1275,
+      "r2_complejidad": 0.1688,
+      "r2_impacto": 0.1753,
+      "mae_3": 0.1495,
+      "vec16_cosine": 0.9994,
+      "phi_scale": 0.9222,
+      "valid_inside_phi_pct": 92.9
+    },
+    {
+      "layer": 12,
+      "anomaly_f1": 0.5526,
+      "anomaly_auroc": 0.6104,
+      "anomaly_ece_cal": 0.0593,
+      "r2_riesgo": 0.1661,
+      "r2_complejidad": 0.1953,
+      "r2_impacto": 0.1868,
+      "mae_3": 0.1472,
+      "vec16_cosine": 0.9994,
+      "phi_scale": 0.934,
+      "valid_inside_phi_pct": 83.7
+    },
+    {
+      "layer": 16,
+      "anomaly_f1": 0.5928,
+      "anomaly_auroc": 0.6321,
+      "anomaly_ece_cal": 0.0263,
+      "r2_riesgo": 0.1991,
+      "r2_complejidad": 0.2033,
+      "r2_impacto": 0.2069,
+      "mae_3": 0.1448,
+      "vec16_cosine": 0.9994,
+      "phi_scale": 0.9296,
+      "valid_inside_phi_pct": 95.0
+    },
+    {
+      "layer": 20,
+      "anomaly_f1": 0.5409,
+      "anomaly_auroc": 0.575,
+      "anomaly_ece_cal": 0.0099,
+      "r2_riesgo": 0.2237,
+      "r2_complejidad": 0.223,
+      "r2_impacto": 0.2216,
+      "mae_3": 0.1419,
+      "vec16_cosine": 0.9994,
+      "phi_scale": 0.9141,
+      "valid_inside_phi_pct": 94.3
+    },
+    {
+      "layer": 24,
+      "anomaly_f1": 0.5168,
+      "anomaly_auroc": 0.5349,
+      "anomaly_ece_cal": 0.0282,
+      "r2_riesgo": 0.2284,
+      "r2_complejidad": 0.2193,
+      "r2_impacto": 0.2191,
+      "mae_3": 0.1419,
+      "vec16_cosine": 0.9994,
+      "phi_scale": 0.9224,
+      "valid_inside_phi_pct": 76.6
+    },
+    {
+      "layer": 28,
+      "anomaly_f1": 0.5377,
+      "anomaly_auroc": 0.5388,
+      "anomaly_ece_cal": 0.0039,
+      "r2_riesgo": 0.2208,
+      "r2_complejidad": 0.1916,
+      "r2_impacto": 0.2072,
+      "mae_3": 0.1437,
+      "vec16_cosine": 0.9994,
+      "phi_scale": 0.917,
+      "valid_inside_phi_pct": 78.7
+    },
+    {
+      "layer": 32,
+      "anomaly_f1": 0.5496,
+      "anomaly_auroc": 0.559,
+      "anomaly_ece_cal": 0.0306,
+      "r2_riesgo": 0.2132,
+      "r2_complejidad": 0.1703,
+      "r2_impacto": 0.1492,
+      "mae_3": 0.1473,
+      "vec16_cosine": 0.9994,
+      "phi_scale": 0.9227,
+      "valid_inside_phi_pct": 75.2
+    }
+  ]
+}
