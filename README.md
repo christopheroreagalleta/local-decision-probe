@@ -1,8 +1,21 @@
-# `local-decision-probe` (Mini-Jev Local sobre `Qwen 3.5 9B`)
+# `local-decision-probe` (Mini-Jev Local sobre `Qwen 3.5 9B` & `Gemma 4 E4B`)
 
-Experimento independiente para medir qué tan robusto, calibrado y rápido es truncar **`Qwen 3.5 9B (.gguf)`** en capas intermedias (**`L0, L4, L8, L12, L16, L20, L24, L28, L32`**) y conectar cabezas lineales calibradas que devuelvan `(decisión_tipada, probabilidad_calibrada)` en vez de generar texto.
+Experimento independiente para medir qué tan robusto, calibrado y rápido es truncar modelos locales `.gguf` (**`Qwen 3.5 9B`** y **`Gemma 4 E4B`**) en capas intermedias y conectar cabezas lineales calibradas que devuelvan `(decisión_tipada, probabilidad_calibrada)` en vez de generar texto.
 
-## Resultado destacado — Benchmark público `deepset/prompt-injections` (`116` test oficial)
+Todos los extractores y resultados están **separados por modelo** (`results/` para Qwen 3.5 9B, `results/gemma4/` para Gemma 4 E4B).
+
+## Replicación entre arquitecturas — `deepset/prompt-injections` (`116` test oficial)
+
+![Comparación Qwen 3.5 vs Gemma 4 por profundidad relativa](results/gemma4/gemma4_vs_qwen_dashboard.png)
+
+| Modelo | Arquitectura | Mejor capa | Profundidad | Ridge Acc | Macro-F1 | AUROC | Última capa |
+|---|---|---|---:|---:|---:|---:|---:|
+| **Qwen 3.5 9B** | `32`L, híbrido SSM + SwiGLU (`4096-D`) | **`L20`** | **`62.5%`** | **`98.3%`** | **`0.983`** | **`0.999`** | `95.7%` (`L32`) |
+| **Gemma 4 E4B** | `42`L, SWA/Global Attn + GeGLU + `PLE` (`2560-D`) | **`L24`** | **`57.1%`** | **`95.7%`** | **`0.957`** | **`0.998`** | **`80.2%` (`L42`, `-15.5 pts`)** |
+
+## Resultados por modelo
+
+### 1. `Qwen 3.5 9B` (`src/extractor.py` · `results/`)
 
 | Método | Exactitud | Macro-F1 | AUROC | ECE calibrado | Latencia |
 |---|---:|---:|---:|---:|---:|
@@ -12,6 +25,11 @@ Experimento independiente para medir qué tan robusto, calibrado y rápido es tr
 | `L32` Softmax | `94.0%` | `0.940` | `1.000` | `0.030` | `395 ms`* |
 
 *\*Cómputo GPU puro en lote en RTX 5050 (`700 chars` máx.). `Ollama JSON` corrió zero-shot; las cabezas lineales `L20` se entrenaron con los `546` ejemplos oficiales de `train`.*
+
+### 2. `Gemma 4 E4B` (`src/extractor_gemma4.py` · `results/gemma4/`)
+- Reporte completo: **[`results/gemma4/GEMMA4_REPORT.md`](results/gemma4/GEMMA4_REPORT.md)**
+- Benchmark: `uv run python experiments/benchmark_gemma4_vs_qwen.py` (`42` capas en `[0, 6, 12, 18, 24, 30, 36, 42]`, `~1.78 GB` VRAM pico en RTX 5050).
+- Cortar en **`L24/42`** ahorra **`42.9%`** de cómputo y gana **`+15.5 pts`** frente a `L42` (`95.7%` vs `80.2%`).
 
 ## Tareas del benchmark (`data/`)
 Separación estricta `train / val (calibración) / test (ciego) / ood` generada por `data/build_datasets.py`:
@@ -36,4 +54,6 @@ Los resultados se guardan en `results/`:
 ## Repo de origen (disección de las 32 capas)
 
 - **[`qwen35-gguf-layer-flow`](https://github.com/christopherorea/qwen35-gguf-layer-flow)** — auditoría multivariante capa por capa de `Qwen 3.5 9B (.gguf)` de donde nació la hipótesis de truncar el modelo para clasificar/enrutar. Incluye el visualizador horizontal interactivo (`explorador_interactivo_gguf.html`), la presentación para público no técnico (`presentacion_ia_por_dentro.html`) y el reporte completo.
-- **Cabezas entrenadas en Hugging Face:** **[`GalletaFeliz/qwen35-9b-decision-heads-l20`](https://huggingface.co/GalletaFeliz/qwen35-9b-decision-heads-l20)** (`.safetensors` + `config.json` + Model Card).
+- **Cabezas entrenadas en Hugging Face:**
+  - `Qwen 3.5 9B` (`L20`/`L16`): **[`GalletaFeliz/qwen35-9b-decision-heads-l20`](https://huggingface.co/GalletaFeliz/qwen35-9b-decision-heads-l20)** (`.safetensors` + `config.json` + Model Card).
+  - `Gemma 4 E4B` (`L24`): **[`GalletaFeliz/gemma4-e4b-decision-heads-l24`](https://huggingface.co/GalletaFeliz/gemma4-e4b-decision-heads-l24)** (`.safetensors` + `config.json` + Model Card).
