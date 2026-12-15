@@ -7,3 +7,4 @@ results/*.npz
 .env
 hf_export/
 data/aletheia/
+data/benchmarks/

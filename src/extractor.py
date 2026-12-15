@@ -42,6 +42,7 @@ def _extract_sweep_states_cuda(
     texts: list[str],
     layer_to_slot: dict[int, int],
     t_start: float,
+    max_layer: int = 32,
 ) -> tuple[np.ndarray, float, dict]:
     import torch
     import torch.nn.functional as F
@@ -90,7 +91,7 @@ def _extract_sweep_states_cuda(
     layer_compute_ms: list[float] = []
 
     with torch.no_grad():
-        for layer_idx in range(32):
+        for layer_idx in range(min(32, max_layer)):
             w_attn_norm = to_gpu(f"blk.{layer_idx}.attn_norm.weight")
             is_ssm = f"blk.{layer_idx}.ssm_out.weight" in model.tensors
 
@@ -227,6 +228,8 @@ def extract_sweep_states(
     cache_path: Path | None = None,
     repo_name: str = "qwen3.5",
     tag: str = "9b",
+    max_layer: int = 32,
+    chunk_size: int | None = None,
 ) -> tuple[np.ndarray, float, dict]:
     if cache_path and cache_path.exists():
         cached = np.load(cache_path, allow_pickle=True)
@@ -248,7 +251,36 @@ def extract_sweep_states(
         raise RuntimeError("PyTorch CUDA no está disponible; verifica la instalación de torch cu128.")
 
     with GGUFModel(gguf_path, load_vocab=True) as model:
-        states, elapsed, meta = _extract_sweep_states_cuda(model, texts, layer_to_slot, t_start)
+        if chunk_size and len(texts) > chunk_size:
+            chunks = [texts[i : i + chunk_size] for i in range(0, len(texts), chunk_size)]
+            all_states = []
+            peak_vram = 0.0
+            compute_ms_total = 0.0
+            last_meta: dict = {}
+            for ci, chunk in enumerate(chunks, start=1):
+                print(f"Chunk {ci}/{len(chunks)} ({len(chunk)} texts, max_layer={max_layer})...", flush=True)
+                cs, _, cmeta = _extract_sweep_states_cuda(
+                    model, chunk, layer_to_slot, t_start, max_layer=max_layer
+                )
+                all_states.append(cs)
+                peak_vram = max(peak_vram, float(cmeta.get("peak_vram_mb", 0.0)))
+                compute_ms_total += float(cmeta.get("gpu_compute_total_ms", 0.0))
+                last_meta = cmeta
+            states = np.concatenate(all_states, axis=1)
+            elapsed = time.perf_counter() - t_start
+            meta = {
+                **last_meta,
+                "gpu_compute_total_ms": round(compute_ms_total, 1),
+                "peak_vram_mb": round(peak_vram, 1),
+                "chunks": len(chunks),
+                "chunk_size": chunk_size,
+                "max_layer": max_layer,
+            }
+        else:
+            states, elapsed, meta = _extract_sweep_states_cuda(
+                model, texts, layer_to_slot, t_start, max_layer=max_layer
+            )
+            meta["max_layer"] = max_layer
 
     if cache_path:
         cache_path.parent.mkdir(parents=True, exist_ok=True)
