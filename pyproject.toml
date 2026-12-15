@@ -1,0 +1,10 @@
+[project]
+name = "local-decision-probe"
+version = "0.1.0"
+description = "Benchmark de cabezas de decision tipadas y calibradas (estilo mini-Jev) sobre estados ocultos L0..L32 de Qwen 3.5 9B (.gguf)."
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "matplotlib>=3.8",
+]

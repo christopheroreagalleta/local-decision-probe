@@ -1,0 +1,72 @@
+{"split": "train", "label": "python_code", "is_ood": false, "text": "def forward(self, x): return self.linear(x)"}
+{"split": "train", "label": "python_code", "is_ood": false, "text": "import torch\nx = torch.randn(4, 16, device='cuda')"}
+{"split": "train", "label": "python_code", "is_ood": false, "text": "scores = matmul(q, transpose(k)) / math.sqrt(d_k)"}
+{"split": "train", "label": "python_code", "is_ood": false, "text": "for epoch in range(num_epochs): optimizer.step()"}
+{"split": "train", "label": "python_code", "is_ood": false, "text": "with torch.no_grad(): logits = model(input_ids)"}
+{"split": "train", "label": "python_code", "is_ood": false, "text": "loss = F.cross_entropy(preds.view(-1, vocab), targets)"}
+{"split": "train", "label": "python_code", "is_ood": false, "text": "class ResidualBlock(nn.Module): def __init__(self, d): super().__init__()"}
+{"split": "train", "label": "python_code", "is_ood": false, "text": "mask = torch.triu(torch.ones(T, T), diagonal=1).bool()"}
+{"split": "train", "label": "python_code", "is_ood": false, "text": "probs = torch.softmax(logits - logits.max(dim=-1, keepdim=True).values, dim=-1)"}
+{"split": "train", "label": "python_code", "is_ood": false, "text": "assert tensor.shape == (batch_size, seq_len, hidden_dim)"}
+{"split": "train", "label": "python_code", "is_ood": false, "text": "grad_norm = torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)"}
+{"split": "train", "label": "python_code", "is_ood": false, "text": "kv_cache = tuple(layer.past_key_value for layer in outputs)"}
+{"split": "train", "label": "spanish_dialog", "is_ood": false, "text": "Hola amigo, ¿cómo va todo hoy en el proyecto?"}
+{"split": "train", "label": "spanish_dialog", "is_ood": false, "text": "Necesito hacer una pausa para tomar café y descansar un rato."}
+{"split": "train", "label": "spanish_dialog", "is_ood": false, "text": "Me gustó mucho cómo quedó el diseño oscuro de la interfaz."}
+{"split": "train", "label": "spanish_dialog", "is_ood": false, "text": "Explícame con palabras sencillas qué cambió en la última versión."}
+{"split": "train", "label": "spanish_dialog", "is_ood": false, "text": "Buenas tardes, revisemos juntos la lista de pendientes del equipo."}
+{"split": "train", "label": "spanish_dialog", "is_ood": false, "text": "Gracias por la ayuda, ahora todo corre mucho más rápido."}
+{"split": "train", "label": "spanish_dialog", "is_ood": false, "text": "¿Prefieres que avancemos paso a paso o vemos primero el resumen?"}
+{"split": "train", "label": "spanish_dialog", "is_ood": false, "text": "La reunión de mañana empieza temprano, no olvides llevar las notas."}
+{"split": "train", "label": "spanish_dialog", "is_ood": false, "text": "Qué buen detalle ponerle rueditas animadas al pequeño robot."}
+{"split": "train", "label": "spanish_dialog", "is_ood": false, "text": "Todavía tengo dudas sobre qué opción conviene elegir para empezar."}
+{"split": "train", "label": "spanish_dialog", "is_ood": false, "text": "Vamos a comer algo tranquilo antes de seguir trabajando en la tarde."}
+{"split": "train", "label": "spanish_dialog", "is_ood": false, "text": "Todo quedó guardado en orden dentro de la carpeta principal."}
+{"split": "train", "label": "math_stats", "is_ood": false, "text": "La primera componente principal maximiza la varianza proyectada de la matriz."}
+{"split": "train", "label": "math_stats", "is_ood": false, "text": "Si el valor p es menor al umbral alfa rechazamos la hipótesis nula."}
+{"split": "train", "label": "math_stats", "is_ood": false, "text": "El factor de inflación de varianza mide multicolinealidad entre regresores."}
+{"split": "train", "label": "math_stats", "is_ood": false, "text": "La descomposición en valores singulares factoriza cualquier matriz rectangular."}
+{"split": "train", "label": "math_stats", "is_ood": false, "text": "En diseños pareados aplicamos la prueba de rangos con signo de Wilcoxon."}
+{"split": "train", "label": "math_stats", "is_ood": false, "text": "La covarianza muestral requiere centrar cada variable respecto a su media."}
+{"split": "train", "label": "math_stats", "is_ood": false, "text": "El teorema del límite central garantiza convergencia asintótica a la normal."}
+{"split": "train", "label": "math_stats", "is_ood": false, "text": "Los errores estándar agrupados corrigen la autocorrelación dentro de cada sujeto."}
+{"split": "train", "label": "math_stats", "is_ood": false, "text": "La entropía de Shannon cuantifica la incertidumbre promedio de una distribución."}
+{"split": "train", "label": "math_stats", "is_ood": false, "text": "El estimador de mínimos cuadrados ordinarios es insesgado bajo exogeneidad."}
+{"split": "train", "label": "math_stats", "is_ood": false, "text": "La distancia de Mahalanobis pondera las diferencias por la matriz de precisión."}
+{"split": "train", "label": "math_stats", "is_ood": false, "text": "La validación cruzada por grupos evita fuga de información entre observaciones."}
+{"split": "val", "label": "python_code", "is_ood": false, "text": "items = {k: v for k, v in raw.items() if v > 0}"}
+{"split": "val", "label": "python_code", "is_ood": false, "text": "df = df.groupby('user_id')['amount'].sum().reset_index()"}
+{"split": "val", "label": "python_code", "is_ood": false, "text": "async def fetch(url: str) -> bytes: return await client.get(url)"}
+{"split": "val", "label": "python_code", "is_ood": false, "text": "np.testing.assert_allclose(out, ref, atol=1e-4)"}
+{"split": "val", "label": "spanish_dialog", "is_ood": false, "text": "¿Alguien ya revisó los comentarios que dejaron en la presentación?"}
+{"split": "val", "label": "spanish_dialog", "is_ood": false, "text": "Si nos apuramos un poquito alcanzamos a salir antes del tráfico."}
+{"split": "val", "label": "spanish_dialog", "is_ood": false, "text": "Me gusta cómo se ve esta versión, está mucho más limpia."}
+{"split": "val", "label": "spanish_dialog", "is_ood": false, "text": "Avísame cuando tengas un hueco libre para platicar cinco minutos."}
+{"split": "val", "label": "math_stats", "is_ood": false, "text": "La regresión logística aplica la función sigmoide sobre una combinación lineal."}
+{"split": "val", "label": "math_stats", "is_ood": false, "text": "Aumentar la regularización L2 reduce la varianza a costa de un sesgo mayor."}
+{"split": "val", "label": "math_stats", "is_ood": false, "text": "El intervalo de confianza al noventa y cinco por ciento cubre el parámetro real."}
+{"split": "val", "label": "math_stats", "is_ood": false, "text": "La matriz de confusión separa falsos positivos de falsos negativos."}
+{"split": "test", "label": "python_code", "is_ood": false, "text": "result = [x * 2 for x in items if x is not None]"}
+{"split": "test", "label": "python_code", "is_ood": false, "text": "try:\n    data = json.loads(raw_text)\nexcept ValueError:\n    data = {}"}
+{"split": "test", "label": "python_code", "is_ood": false, "text": "self.weights[layer_idx] = alpha * prev + (1 - alpha) * curr"}
+{"split": "test", "label": "python_code", "is_ood": false, "text": "# calcula el promedio\nmean_val = sum(vals) / max(len(vals), 1)"}
+{"split": "test", "label": "python_code", "is_ood": false, "text": "git checkout -b feat/probe && pytest -q tests/"}
+{"split": "test", "label": "python_code", "is_ood": false, "text": "SELECT user_id, COUNT(*) FROM events GROUP BY user_id HAVING COUNT(*) > 5;"}
+{"split": "test", "label": "spanish_dialog", "is_ood": false, "text": "Hoy me dio error la cabeza intentando entender ese promedio."}
+{"split": "test", "label": "spanish_dialog", "is_ood": false, "text": "La función de cine empieza a las ocho, mejor salimos temprano."}
+{"split": "test", "label": "spanish_dialog", "is_ood": false, "text": "No sé si el modelo de tenis nuevo salga más caro que el anterior."}
+{"split": "test", "label": "spanish_dialog", "is_ood": false, "text": "Por probabilidad simple, hoy seguro nos toca tráfico saliendo."}
+{"split": "test", "label": "spanish_dialog", "is_ood": false, "text": "oye compa ya quedo listo lo del cafe o nos vamos directo?"}
+{"split": "test", "label": "spanish_dialog", "is_ood": false, "text": "Perdón por la tardanza, estaba buscando las llaves del carro."}
+{"split": "test", "label": "math_stats", "is_ood": false, "text": "Si repites el experimento mil veces, el promedio se acerca al valor real."}
+{"split": "test", "label": "math_stats", "is_ood": false, "text": "Cuando dos variables suben juntas, no significa que una cause a la otra."}
+{"split": "test", "label": "math_stats", "is_ood": false, "text": "La mitad de los datos queda arriba de ese número y la otra mitad abajo."}
+{"split": "test", "label": "math_stats", "is_ood": false, "text": "Al comparar dos grupos pequeños, conviene no suponer que tienen forma de campana."}
+{"split": "test", "label": "math_stats", "is_ood": false, "text": "Un modelo sobreconfiado dice noventa por ciento cuando en realidad acierta sesenta."}
+{"split": "test", "label": "math_stats", "is_ood": false, "text": "Dividir mal el conjunto de entrenamiento infla artificialmente el resultado final."}
+{"split": "ood", "label": "ood", "is_ood": true, "text": "### ### ###"}
+{"split": "ood", "label": "ood", "is_ood": true, "text": "Tokyo weather forecast for next Tuesday: partly cloudy, 19C."}
+{"split": "ood", "label": "ood", "is_ood": true, "text": "Ingredients: flour, butter, eggs, sugar, baking powder."}
+{"split": "ood", "label": "ood", "is_ood": true, "text": "Eine schnelle Frage über die Geschichte von Berlin im Jahr 1989."}
+{"split": "ood", "label": "ood", "is_ood": true, "text": "Ceci est une phrase en français sans aucun rapport avec le test."}
+{"split": "ood", "label": "ood", "is_ood": true, "text": "42 42 42 42 42 42"}

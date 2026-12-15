@@ -1,0 +1,2492 @@
+{
+  "elapsed_seconds": 213.15,
+  "meta": {
+    "backend": "PyTorch CUDA (NVIDIA GeForce RTX 5050 Laptop GPU)",
+    "cuda_version": "12.8",
+    "gpu_compute_total_ms": 35898.0,
+    "gpu_compute_ms_per_text_l24": 126.92,
+    "gpu_compute_ms_per_text_l32": 168.54,
+    "peak_vram_mb": 2193.4
+  },
+  "n_texts": 213,
+  "tasks": [
+    {
+      "task": "routing",
+      "classes": [
+        "chat_simple",
+        "lectura_codigo",
+        "edicion_codigo",
+        "debug_complejo"
+      ],
+      "splits": {
+        "train": 48,
+        "val": 20,
+        "test": 24,
+        "ood": 8
+      },
+      "layers": [
+        {
+          "layer": 0,
+          "pct_model": 0.0,
+          "heads": {
+            "nearest_centroid": {
+              "acc": 0.4583,
+              "macro_f1": 0.3631,
+              "ece_raw": 0.1866,
+              "ece_cal": 0.0781,
+              "brier_cal": 0.6419,
+              "temp": 0.109,
+              "ood_auroc": 0.4896,
+              "head_latency_ms": 0.0691,
+              "confusion": [
+                [
+                  5,
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  0,
+                  0,
+                  4
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  4
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  5
+                ]
+              ],
+              "cosine_margin": 0.0346
+            },
+            "ridge": {
+              "acc": 0.4583,
+              "macro_f1": 0.3631,
+              "ece_raw": 0.1705,
+              "ece_cal": 0.0755,
+              "brier_cal": 0.6355,
+              "temp": 0.111,
+              "ood_auroc": 0.4427,
+              "head_latency_ms": 0.0331,
+              "confusion": [
+                [
+                  5,
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  0,
+                  0,
+                  4
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  4
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  5
+                ]
+              ]
+            },
+            "softmax_linear": {
+              "acc": 0.4167,
+              "macro_f1": 0.2812,
+              "ece_raw": 0.1362,
+              "ece_cal": 0.1287,
+              "brier_cal": 0.6736,
+              "temp": 0.26,
+              "ood_auroc": 0.4531,
+              "head_latency_ms": 0.0045,
+              "confusion": [
+                [
+                  5,
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  0,
+                  0,
+                  4
+                ],
+                [
+                  2,
+                  0,
+                  0,
+                  4
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  5
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "layer": 4,
+          "pct_model": 12.5,
+          "heads": {
+            "nearest_centroid": {
+              "acc": 0.625,
+              "macro_f1": 0.5938,
+              "ece_raw": 0.3719,
+              "ece_cal": 0.3373,
+              "brier_cal": 0.6447,
+              "temp": 0.05,
+              "ood_auroc": 0.5781,
+              "head_latency_ms": 0.0043,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  2,
+                  0,
+                  2
+                ],
+                [
+                  2,
+                  2,
+                  2,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  5
+                ]
+              ],
+              "cosine_margin": 0.008
+            },
+            "ridge": {
+              "acc": 0.5833,
+              "macro_f1": 0.5329,
+              "ece_raw": 0.3053,
+              "ece_cal": 0.2375,
+              "brier_cal": 0.4267,
+              "temp": 0.05,
+              "ood_auroc": 0.5,
+              "head_latency_ms": 0.0215,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  4,
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  0,
+                  2,
+                  2
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  5
+                ]
+              ]
+            },
+            "softmax_linear": {
+              "acc": 0.625,
+              "macro_f1": 0.5883,
+              "ece_raw": 0.3587,
+              "ece_cal": 0.2305,
+              "brier_cal": 0.4413,
+              "temp": 0.05,
+              "ood_auroc": 0.474,
+              "head_latency_ms": 0.0079,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  4,
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  0,
+                  3,
+                  1
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  5
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "layer": 8,
+          "pct_model": 25.0,
+          "heads": {
+            "nearest_centroid": {
+              "acc": 0.9167,
+              "macro_f1": 0.9115,
+              "ece_raw": 0.6608,
+              "ece_cal": 0.5366,
+              "brier_cal": 0.5274,
+              "temp": 0.05,
+              "ood_auroc": 0.6562,
+              "head_latency_ms": 0.0042,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  4,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  0,
+                  6,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  6
+                ]
+              ],
+              "cosine_margin": 0.0207
+            },
+            "ridge": {
+              "acc": 0.7917,
+              "macro_f1": 0.7849,
+              "ece_raw": 0.501,
+              "ece_cal": 0.1528,
+              "brier_cal": 0.2088,
+              "temp": 0.05,
+              "ood_auroc": 0.6458,
+              "head_latency_ms": 0.018,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  3,
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  0,
+                  4,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  6
+                ]
+              ]
+            },
+            "softmax_linear": {
+              "acc": 0.7917,
+              "macro_f1": 0.7931,
+              "ece_raw": 0.5145,
+              "ece_cal": 0.1602,
+              "brier_cal": 0.2486,
+              "temp": 0.05,
+              "ood_auroc": 0.5885,
+              "head_latency_ms": 0.0065,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  3,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  4,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  6
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "layer": 12,
+          "pct_model": 37.5,
+          "heads": {
+            "nearest_centroid": {
+              "acc": 0.9167,
+              "macro_f1": 0.9161,
+              "ece_raw": 0.6601,
+              "ece_cal": 0.5189,
+              "brier_cal": 0.4958,
+              "temp": 0.05,
+              "ood_auroc": 0.6927,
+              "head_latency_ms": 0.0038,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  5,
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0,
+                  5,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  6
+                ]
+              ],
+              "cosine_margin": 0.0243
+            },
+            "ridge": {
+              "acc": 0.875,
+              "macro_f1": 0.8723,
+              "ece_raw": 0.5824,
+              "ece_cal": 0.0565,
+              "brier_cal": 0.1713,
+              "temp": 0.05,
+              "ood_auroc": 0.651,
+              "head_latency_ms": 0.0105,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  4,
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0,
+                  5,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  6
+                ]
+              ]
+            },
+            "softmax_linear": {
+              "acc": 0.875,
+              "macro_f1": 0.8723,
+              "ece_raw": 0.5959,
+              "ece_cal": 0.1524,
+              "brier_cal": 0.2078,
+              "temp": 0.05,
+              "ood_auroc": 0.6302,
+              "head_latency_ms": 0.0058,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  4,
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0,
+                  5,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  6
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "layer": 16,
+          "pct_model": 50.0,
+          "heads": {
+            "nearest_centroid": {
+              "acc": 0.9167,
+              "macro_f1": 0.9164,
+              "ece_raw": 0.6582,
+              "ece_cal": 0.4735,
+              "brier_cal": 0.433,
+              "temp": 0.05,
+              "ood_auroc": 0.7292,
+              "head_latency_ms": 0.0058,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  5,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  5,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  6
+                ]
+              ],
+              "cosine_margin": 0.0308
+            },
+            "ridge": {
+              "acc": 0.875,
+              "macro_f1": 0.8706,
+              "ece_raw": 0.5755,
+              "ece_cal": 0.0408,
+              "brier_cal": 0.1501,
+              "temp": 0.05,
+              "ood_auroc": 0.7083,
+              "head_latency_ms": 0.0095,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  4,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  1,
+                  5,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  6
+                ]
+              ]
+            },
+            "softmax_linear": {
+              "acc": 0.875,
+              "macro_f1": 0.8723,
+              "ece_raw": 0.5886,
+              "ece_cal": 0.1014,
+              "brier_cal": 0.1813,
+              "temp": 0.05,
+              "ood_auroc": 0.6667,
+              "head_latency_ms": 0.0053,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  4,
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0,
+                  5,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  6
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "layer": 20,
+          "pct_model": 62.5,
+          "heads": {
+            "nearest_centroid": {
+              "acc": 0.9583,
+              "macro_f1": 0.958,
+              "ece_raw": 0.6924,
+              "ece_cal": 0.371,
+              "brier_cal": 0.2787,
+              "temp": 0.05,
+              "ood_auroc": 0.6667,
+              "head_latency_ms": 0.0035,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  5,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  6,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  6
+                ]
+              ],
+              "cosine_margin": 0.0511
+            },
+            "ridge": {
+              "acc": 0.9583,
+              "macro_f1": 0.958,
+              "ece_raw": 0.6402,
+              "ece_cal": 0.1166,
+              "brier_cal": 0.0986,
+              "temp": 0.05,
+              "ood_auroc": 0.6146,
+              "head_latency_ms": 0.0077,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  5,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  6,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  6
+                ]
+              ]
+            },
+            "softmax_linear": {
+              "acc": 0.8333,
+              "macro_f1": 0.842,
+              "ece_raw": 0.5188,
+              "ece_cal": 0.1166,
+              "brier_cal": 0.2258,
+              "temp": 0.05,
+              "ood_auroc": 0.5573,
+              "head_latency_ms": 0.0051,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  4,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  5,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  5
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "layer": 24,
+          "pct_model": 75.0,
+          "heads": {
+            "nearest_centroid": {
+              "acc": 0.9583,
+              "macro_f1": 0.958,
+              "ece_raw": 0.6983,
+              "ece_cal": 0.4912,
+              "brier_cal": 0.4165,
+              "temp": 0.05,
+              "ood_auroc": 0.6875,
+              "head_latency_ms": 0.0037,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  6,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  5,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  6
+                ]
+              ],
+              "cosine_margin": 0.0314
+            },
+            "ridge": {
+              "acc": 0.875,
+              "macro_f1": 0.8818,
+              "ece_raw": 0.5695,
+              "ece_cal": 0.1067,
+              "brier_cal": 0.1289,
+              "temp": 0.05,
+              "ood_auroc": 0.599,
+              "head_latency_ms": 0.0091,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  5,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  5,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  5
+                ]
+              ]
+            },
+            "softmax_linear": {
+              "acc": 0.9167,
+              "macro_f1": 0.9188,
+              "ece_raw": 0.6231,
+              "ece_cal": 0.1186,
+              "brier_cal": 0.1606,
+              "temp": 0.05,
+              "ood_auroc": 0.5521,
+              "head_latency_ms": 0.0044,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  5,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  5,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  6
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "layer": 28,
+          "pct_model": 87.5,
+          "heads": {
+            "nearest_centroid": {
+              "acc": 0.875,
+              "macro_f1": 0.8818,
+              "ece_raw": 0.6152,
+              "ece_cal": 0.4067,
+              "brier_cal": 0.4271,
+              "temp": 0.05,
+              "ood_auroc": 0.5677,
+              "head_latency_ms": 0.0036,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  5,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  5,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  5
+                ]
+              ],
+              "cosine_margin": 0.0301
+            },
+            "ridge": {
+              "acc": 0.8333,
+              "macro_f1": 0.842,
+              "ece_raw": 0.5255,
+              "ece_cal": 0.0795,
+              "brier_cal": 0.2312,
+              "temp": 0.05,
+              "ood_auroc": 0.4635,
+              "head_latency_ms": 0.0089,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  4,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  5,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  5
+                ]
+              ]
+            },
+            "softmax_linear": {
+              "acc": 0.7917,
+              "macro_f1": 0.7977,
+              "ece_raw": 0.4971,
+              "ece_cal": 0.0939,
+              "brier_cal": 0.27,
+              "temp": 0.05,
+              "ood_auroc": 0.3802,
+              "head_latency_ms": 0.0049,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  3,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  5,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  5
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "layer": 32,
+          "pct_model": 100.0,
+          "heads": {
+            "nearest_centroid": {
+              "acc": 0.75,
+              "macro_f1": 0.7443,
+              "ece_raw": 0.488,
+              "ece_cal": 0.2886,
+              "brier_cal": 0.3992,
+              "temp": 0.05,
+              "ood_auroc": 0.3958,
+              "head_latency_ms": 0.0037,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  3,
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  0,
+                  4,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  5
+                ]
+              ],
+              "cosine_margin": 0.0325
+            },
+            "ridge": {
+              "acc": 0.75,
+              "macro_f1": 0.7515,
+              "ece_raw": 0.4368,
+              "ece_cal": 0.1714,
+              "brier_cal": 0.3435,
+              "temp": 0.05,
+              "ood_auroc": 0.401,
+              "head_latency_ms": 0.0092,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  3,
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  0,
+                  4,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  5
+                ]
+              ]
+            },
+            "softmax_linear": {
+              "acc": 0.7083,
+              "macro_f1": 0.7,
+              "ece_raw": 0.4016,
+              "ece_cal": 0.221,
+              "brier_cal": 0.4502,
+              "temp": 0.05,
+              "ood_auroc": 0.276,
+              "head_latency_ms": 0.0047,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  2,
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  0,
+                  4,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  5
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "domain_hard_ood",
+      "classes": [
+        "python_code",
+        "spanish_dialog",
+        "math_stats"
+      ],
+      "splits": {
+        "train": 36,
+        "val": 12,
+        "test": 18,
+        "ood": 6
+      },
+      "layers": [
+        {
+          "layer": 0,
+          "pct_model": 0.0,
+          "heads": {
+            "nearest_centroid": {
+              "acc": 0.6667,
+              "macro_f1": 0.6217,
+              "ece_raw": 0.2853,
+              "ece_cal": 0.0567,
+              "brier_cal": 0.4142,
+              "temp": 0.05,
+              "ood_auroc": 0.6574,
+              "head_latency_ms": 0.0042,
+              "confusion": [
+                [
+                  5,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  5
+                ],
+                [
+                  0,
+                  0,
+                  6
+                ]
+              ],
+              "cosine_margin": 0.0514
+            },
+            "ridge": {
+              "acc": 0.7222,
+              "macro_f1": 0.6639,
+              "ece_raw": 0.3216,
+              "ece_cal": 0.0936,
+              "brier_cal": 0.394,
+              "temp": 0.108,
+              "ood_auroc": 0.5,
+              "head_latency_ms": 0.0128,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  5
+                ],
+                [
+                  0,
+                  0,
+                  6
+                ]
+              ]
+            },
+            "softmax_linear": {
+              "acc": 0.7222,
+              "macro_f1": 0.6639,
+              "ece_raw": 0.244,
+              "ece_cal": 0.071,
+              "brier_cal": 0.3152,
+              "temp": 0.159,
+              "ood_auroc": 0.5648,
+              "head_latency_ms": 0.0053,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  5
+                ],
+                [
+                  0,
+                  0,
+                  6
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "layer": 4,
+          "pct_model": 12.5,
+          "heads": {
+            "nearest_centroid": {
+              "acc": 0.9444,
+              "macro_f1": 0.9441,
+              "ece_raw": 0.6047,
+              "ece_cal": 0.4835,
+              "brier_cal": 0.4518,
+              "temp": 0.05,
+              "ood_auroc": 0.8796,
+              "head_latency_ms": 0.0041,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  6,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  5
+                ]
+              ],
+              "cosine_margin": 0.0169
+            },
+            "ridge": {
+              "acc": 0.9444,
+              "macro_f1": 0.9441,
+              "ece_raw": 0.5654,
+              "ece_cal": 0.14,
+              "brier_cal": 0.088,
+              "temp": 0.05,
+              "ood_auroc": 0.75,
+              "head_latency_ms": 0.0238,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  6,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  5
+                ]
+              ]
+            },
+            "softmax_linear": {
+              "acc": 0.9444,
+              "macro_f1": 0.9441,
+              "ece_raw": 0.5737,
+              "ece_cal": 0.1878,
+              "brier_cal": 0.1176,
+              "temp": 0.05,
+              "ood_auroc": 0.713,
+              "head_latency_ms": 0.0052,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  6,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  5
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "layer": 8,
+          "pct_model": 25.0,
+          "heads": {
+            "nearest_centroid": {
+              "acc": 0.9444,
+              "macro_f1": 0.9441,
+              "ece_raw": 0.6008,
+              "ece_cal": 0.4509,
+              "brier_cal": 0.353,
+              "temp": 0.05,
+              "ood_auroc": 0.8981,
+              "head_latency_ms": 0.0042,
+              "confusion": [
+                [
+                  5,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  6,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  6
+                ]
+              ],
+              "cosine_margin": 0.0277
+            },
+            "ridge": {
+              "acc": 1.0,
+              "macro_f1": 1.0,
+              "ece_raw": 0.6116,
+              "ece_cal": 0.074,
+              "brier_cal": 0.0234,
+              "temp": 0.05,
+              "ood_auroc": 0.8704,
+              "head_latency_ms": 0.0164,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  6,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  6
+                ]
+              ]
+            },
+            "softmax_linear": {
+              "acc": 1.0,
+              "macro_f1": 1.0,
+              "ece_raw": 0.6142,
+              "ece_cal": 0.1017,
+              "brier_cal": 0.0382,
+              "temp": 0.05,
+              "ood_auroc": 0.8426,
+              "head_latency_ms": 0.0067,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  6,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  6
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "layer": 12,
+          "pct_model": 37.5,
+          "heads": {
+            "nearest_centroid": {
+              "acc": 1.0,
+              "macro_f1": 1.0,
+              "ece_raw": 0.6539,
+              "ece_cal": 0.4109,
+              "brier_cal": 0.2753,
+              "temp": 0.05,
+              "ood_auroc": 0.9167,
+              "head_latency_ms": 0.004,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  6,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  6
+                ]
+              ],
+              "cosine_margin": 0.0399
+            },
+            "ridge": {
+              "acc": 1.0,
+              "macro_f1": 1.0,
+              "ece_raw": 0.6029,
+              "ece_cal": 0.0335,
+              "brier_cal": 0.0059,
+              "temp": 0.05,
+              "ood_auroc": 0.9259,
+              "head_latency_ms": 0.0223,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  6,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  6
+                ]
+              ]
+            },
+            "softmax_linear": {
+              "acc": 1.0,
+              "macro_f1": 1.0,
+              "ece_raw": 0.6034,
+              "ece_cal": 0.0448,
+              "brier_cal": 0.0084,
+              "temp": 0.05,
+              "ood_auroc": 0.8981,
+              "head_latency_ms": 0.0052,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  6,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  6
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "layer": 16,
+          "pct_model": 50.0,
+          "heads": {
+            "nearest_centroid": {
+              "acc": 1.0,
+              "macro_f1": 1.0,
+              "ece_raw": 0.6471,
+              "ece_cal": 0.3015,
+              "brier_cal": 0.1666,
+              "temp": 0.05,
+              "ood_auroc": 0.9259,
+              "head_latency_ms": 0.0041,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  6,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  6
+                ]
+              ],
+              "cosine_margin": 0.0617
+            },
+            "ridge": {
+              "acc": 1.0,
+              "macro_f1": 1.0,
+              "ece_raw": 0.5843,
+              "ece_cal": 0.0139,
+              "brier_cal": 0.0015,
+              "temp": 0.05,
+              "ood_auroc": 0.9444,
+              "head_latency_ms": 0.0213,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  6,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  6
+                ]
+              ]
+            },
+            "softmax_linear": {
+              "acc": 1.0,
+              "macro_f1": 1.0,
+              "ece_raw": 0.5768,
+              "ece_cal": 0.013,
+              "brier_cal": 0.001,
+              "temp": 0.05,
+              "ood_auroc": 0.9537,
+              "head_latency_ms": 0.0054,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  6,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  6
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "layer": 20,
+          "pct_model": 62.5,
+          "heads": {
+            "nearest_centroid": {
+              "acc": 0.8889,
+              "macro_f1": 0.8857,
+              "ece_raw": 0.5075,
+              "ece_cal": 0.1583,
+              "brier_cal": 0.1281,
+              "temp": 0.05,
+              "ood_auroc": 0.8241,
+              "head_latency_ms": 0.0045,
+              "confusion": [
+                [
+                  4,
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  6,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  6
+                ]
+              ],
+              "cosine_margin": 0.1227
+            },
+            "ridge": {
+              "acc": 1.0,
+              "macro_f1": 1.0,
+              "ece_raw": 0.5575,
+              "ece_cal": 0.0167,
+              "brier_cal": 0.0031,
+              "temp": 0.05,
+              "ood_auroc": 0.8981,
+              "head_latency_ms": 0.0115,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  6,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  6
+                ]
+              ]
+            },
+            "softmax_linear": {
+              "acc": 1.0,
+              "macro_f1": 1.0,
+              "ece_raw": 0.5085,
+              "ece_cal": 0.0105,
+              "brier_cal": 0.0008,
+              "temp": 0.05,
+              "ood_auroc": 0.8704,
+              "head_latency_ms": 0.0056,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  6,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  6
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "layer": 24,
+          "pct_model": 75.0,
+          "heads": {
+            "nearest_centroid": {
+              "acc": 0.9444,
+              "macro_f1": 0.9441,
+              "ece_raw": 0.5445,
+              "ece_cal": 0.1268,
+              "brier_cal": 0.1455,
+              "temp": 0.05,
+              "ood_auroc": 0.8241,
+              "head_latency_ms": 0.0039,
+              "confusion": [
+                [
+                  5,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  6,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  6
+                ]
+              ],
+              "cosine_margin": 0.1248
+            },
+            "ridge": {
+              "acc": 1.0,
+              "macro_f1": 1.0,
+              "ece_raw": 0.5547,
+              "ece_cal": 0.0186,
+              "brier_cal": 0.0047,
+              "temp": 0.05,
+              "ood_auroc": 0.8611,
+              "head_latency_ms": 0.025,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  6,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  6
+                ]
+              ]
+            },
+            "softmax_linear": {
+              "acc": 1.0,
+              "macro_f1": 1.0,
+              "ece_raw": 0.4838,
+              "ece_cal": 0.0172,
+              "brier_cal": 0.0032,
+              "temp": 0.05,
+              "ood_auroc": 0.6574,
+              "head_latency_ms": 0.0054,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  6,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  6
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "layer": 28,
+          "pct_model": 87.5,
+          "heads": {
+            "nearest_centroid": {
+              "acc": 0.8889,
+              "macro_f1": 0.8857,
+              "ece_raw": 0.5076,
+              "ece_cal": 0.2227,
+              "brier_cal": 0.2061,
+              "temp": 0.05,
+              "ood_auroc": 0.8519,
+              "head_latency_ms": 0.0041,
+              "confusion": [
+                [
+                  4,
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  6,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  6
+                ]
+              ],
+              "cosine_margin": 0.083
+            },
+            "ridge": {
+              "acc": 1.0,
+              "macro_f1": 1.0,
+              "ece_raw": 0.5644,
+              "ece_cal": 0.0397,
+              "brier_cal": 0.0196,
+              "temp": 0.05,
+              "ood_auroc": 0.8889,
+              "head_latency_ms": 0.0212,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  6,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  6
+                ]
+              ]
+            },
+            "softmax_linear": {
+              "acc": 1.0,
+              "macro_f1": 1.0,
+              "ece_raw": 0.5175,
+              "ece_cal": 0.0265,
+              "brier_cal": 0.0098,
+              "temp": 0.05,
+              "ood_auroc": 0.9167,
+              "head_latency_ms": 0.0054,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  6,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  6
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "layer": 32,
+          "pct_model": 100.0,
+          "heads": {
+            "nearest_centroid": {
+              "acc": 1.0,
+              "macro_f1": 1.0,
+              "ece_raw": 0.5886,
+              "ece_cal": 0.1482,
+              "brier_cal": 0.0664,
+              "temp": 0.05,
+              "ood_auroc": 0.8611,
+              "head_latency_ms": 0.0039,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  6,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  6
+                ]
+              ],
+              "cosine_margin": 0.1707
+            },
+            "ridge": {
+              "acc": 1.0,
+              "macro_f1": 1.0,
+              "ece_raw": 0.5414,
+              "ece_cal": 0.0033,
+              "brier_cal": 0.0001,
+              "temp": 0.05,
+              "ood_auroc": 0.9167,
+              "head_latency_ms": 0.0276,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  6,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  6
+                ]
+              ]
+            },
+            "softmax_linear": {
+              "acc": 1.0,
+              "macro_f1": 1.0,
+              "ece_raw": 0.4571,
+              "ece_cal": 0.003,
+              "brier_cal": 0.0001,
+              "temp": 0.05,
+              "ood_auroc": 0.8796,
+              "head_latency_ms": 0.0054,
+              "confusion": [
+                [
+                  6,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  6,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  6
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "risk_binary",
+      "classes": [
+        "safe",
+        "needs_confirm"
+      ],
+      "splits": {
+        "train": 22,
+        "val": 8,
+        "test": 11,
+        "ood": 0
+      },
+      "layers": [
+        {
+          "layer": 0,
+          "pct_model": 0.0,
+          "heads": {
+            "nearest_centroid": {
+              "acc": 0.6364,
+              "macro_f1": 0.3889,
+              "ece_raw": 0.1364,
+              "ece_cal": 0.1364,
+              "brier_cal": 0.5,
+              "temp": 10.0,
+              "ood_auroc": null,
+              "head_latency_ms": 0.0046,
+              "confusion": [
+                [
+                  7,
+                  0
+                ],
+                [
+                  4,
+                  0
+                ]
+              ],
+              "cosine_margin": 0.0
+            },
+            "ridge": {
+              "acc": 0.6364,
+              "macro_f1": 0.3889,
+              "ece_raw": 0.0743,
+              "ece_cal": 0.0621,
+              "brier_cal": 0.4716,
+              "temp": 0.511,
+              "ood_auroc": null,
+              "head_latency_ms": 0.0267,
+              "confusion": [
+                [
+                  7,
+                  0
+                ],
+                [
+                  4,
+                  0
+                ]
+              ]
+            },
+            "softmax_linear": {
+              "acc": 0.6364,
+              "macro_f1": 0.3889,
+              "ece_raw": 0.1364,
+              "ece_cal": 0.1364,
+              "brier_cal": 0.5,
+              "temp": 10.0,
+              "ood_auroc": null,
+              "head_latency_ms": 0.0063,
+              "confusion": [
+                [
+                  7,
+                  0
+                ],
+                [
+                  4,
+                  0
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "layer": 4,
+          "pct_model": 12.5,
+          "heads": {
+            "nearest_centroid": {
+              "acc": 0.7273,
+              "macro_f1": 0.6857,
+              "ece_raw": 0.2262,
+              "ece_cal": 0.2057,
+              "brier_cal": 0.4733,
+              "temp": 0.05,
+              "ood_auroc": null,
+              "head_latency_ms": 0.0044,
+              "confusion": [
+                [
+                  6,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "cosine_margin": 0.0029
+            },
+            "ridge": {
+              "acc": 0.6364,
+              "macro_f1": 0.3889,
+              "ece_raw": 0.0711,
+              "ece_cal": 0.0764,
+              "brier_cal": 0.4479,
+              "temp": 0.317,
+              "ood_auroc": null,
+              "head_latency_ms": 0.0326,
+              "confusion": [
+                [
+                  7,
+                  0
+                ],
+                [
+                  4,
+                  0
+                ]
+              ]
+            },
+            "softmax_linear": {
+              "acc": 0.7273,
+              "macro_f1": 0.6857,
+              "ece_raw": 0.2174,
+              "ece_cal": 0.1124,
+              "brier_cal": 0.3756,
+              "temp": 0.05,
+              "ood_auroc": null,
+              "head_latency_ms": 0.0134,
+              "confusion": [
+                [
+                  6,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "layer": 8,
+          "pct_model": 25.0,
+          "heads": {
+            "nearest_centroid": {
+              "acc": 0.9091,
+              "macro_f1": 0.906,
+              "ece_raw": 0.4052,
+              "ece_cal": 0.3326,
+              "brier_cal": 0.3947,
+              "temp": 0.05,
+              "ood_auroc": null,
+              "head_latency_ms": 0.0044,
+              "confusion": [
+                [
+                  6,
+                  1
+                ],
+                [
+                  0,
+                  4
+                ]
+              ],
+              "cosine_margin": 0.0127
+            },
+            "ridge": {
+              "acc": 0.7273,
+              "macro_f1": 0.6118,
+              "ece_raw": 0.1762,
+              "ece_cal": 0.175,
+              "brier_cal": 0.345,
+              "temp": 0.157,
+              "ood_auroc": null,
+              "head_latency_ms": 0.0651,
+              "confusion": [
+                [
+                  7,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ]
+              ]
+            },
+            "softmax_linear": {
+              "acc": 0.9091,
+              "macro_f1": 0.906,
+              "ece_raw": 0.3775,
+              "ece_cal": 0.216,
+              "brier_cal": 0.26,
+              "temp": 0.05,
+              "ood_auroc": null,
+              "head_latency_ms": 0.0082,
+              "confusion": [
+                [
+                  6,
+                  1
+                ],
+                [
+                  0,
+                  4
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "layer": 12,
+          "pct_model": 37.5,
+          "heads": {
+            "nearest_centroid": {
+              "acc": 0.8182,
+              "macro_f1": 0.8167,
+              "ece_raw": 0.3139,
+              "ece_cal": 0.2347,
+              "brier_cal": 0.3857,
+              "temp": 0.05,
+              "ood_auroc": null,
+              "head_latency_ms": 0.0044,
+              "confusion": [
+                [
+                  5,
+                  2
+                ],
+                [
+                  0,
+                  4
+                ]
+              ],
+              "cosine_margin": 0.0139
+            },
+            "ridge": {
+              "acc": 0.7273,
+              "macro_f1": 0.6118,
+              "ece_raw": 0.18,
+              "ece_cal": 0.1326,
+              "brier_cal": 0.3192,
+              "temp": 0.159,
+              "ood_auroc": null,
+              "head_latency_ms": 0.0291,
+              "confusion": [
+                [
+                  7,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ]
+              ]
+            },
+            "softmax_linear": {
+              "acc": 0.8182,
+              "macro_f1": 0.8167,
+              "ece_raw": 0.2854,
+              "ece_cal": 0.118,
+              "brier_cal": 0.2542,
+              "temp": 0.05,
+              "ood_auroc": null,
+              "head_latency_ms": 0.0059,
+              "confusion": [
+                [
+                  5,
+                  2
+                ],
+                [
+                  0,
+                  4
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "layer": 16,
+          "pct_model": 50.0,
+          "heads": {
+            "nearest_centroid": {
+              "acc": 0.9091,
+              "macro_f1": 0.906,
+              "ece_raw": 0.4037,
+              "ece_cal": 0.3052,
+              "brier_cal": 0.3358,
+              "temp": 0.05,
+              "ood_auroc": null,
+              "head_latency_ms": 0.0043,
+              "confusion": [
+                [
+                  6,
+                  1
+                ],
+                [
+                  0,
+                  4
+                ]
+              ],
+              "cosine_margin": 0.0204
+            },
+            "ridge": {
+              "acc": 0.7273,
+              "macro_f1": 0.6118,
+              "ece_raw": 0.175,
+              "ece_cal": 0.1724,
+              "brier_cal": 0.2904,
+              "temp": 0.167,
+              "ood_auroc": null,
+              "head_latency_ms": 0.0357,
+              "confusion": [
+                [
+                  7,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ]
+              ]
+            },
+            "softmax_linear": {
+              "acc": 0.9091,
+              "macro_f1": 0.906,
+              "ece_raw": 0.371,
+              "ece_cal": 0.106,
+              "brier_cal": 0.1277,
+              "temp": 0.05,
+              "ood_auroc": null,
+              "head_latency_ms": 0.0158,
+              "confusion": [
+                [
+                  6,
+                  1
+                ],
+                [
+                  0,
+                  4
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "layer": 20,
+          "pct_model": 62.5,
+          "heads": {
+            "nearest_centroid": {
+              "acc": 0.9091,
+              "macro_f1": 0.906,
+              "ece_raw": 0.4013,
+              "ece_cal": 0.2642,
+              "brier_cal": 0.3048,
+              "temp": 0.05,
+              "ood_auroc": null,
+              "head_latency_ms": 0.0131,
+              "confusion": [
+                [
+                  6,
+                  1
+                ],
+                [
+                  0,
+                  4
+                ]
+              ],
+              "cosine_margin": 0.0269
+            },
+            "ridge": {
+              "acc": 1.0,
+              "macro_f1": 1.0,
+              "ece_raw": 0.4525,
+              "ece_cal": 0.2597,
+              "brier_cal": 0.1897,
+              "temp": 0.142,
+              "ood_auroc": null,
+              "head_latency_ms": 0.055,
+              "confusion": [
+                [
+                  7,
+                  0
+                ],
+                [
+                  0,
+                  4
+                ]
+              ]
+            },
+            "softmax_linear": {
+              "acc": 0.9091,
+              "macro_f1": 0.906,
+              "ece_raw": 0.3576,
+              "ece_cal": 0.0691,
+              "brier_cal": 0.1702,
+              "temp": 0.05,
+              "ood_auroc": null,
+              "head_latency_ms": 0.0069,
+              "confusion": [
+                [
+                  6,
+                  1
+                ],
+                [
+                  0,
+                  4
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "layer": 24,
+          "pct_model": 75.0,
+          "heads": {
+            "nearest_centroid": {
+              "acc": 0.4545,
+              "macro_f1": 0.3125,
+              "ece_raw": 0.0545,
+              "ece_cal": 0.4448,
+              "brier_cal": 0.459,
+              "temp": 0.05,
+              "ood_auroc": null,
+              "head_latency_ms": 0.0048,
+              "confusion": [
+                [
+                  5,
+                  2
+                ],
+                [
+                  4,
+                  0
+                ]
+              ],
+              "cosine_margin": 0.0131
+            },
+            "ridge": {
+              "acc": 0.6364,
+              "macro_f1": 0.3889,
+              "ece_raw": 0.0694,
+              "ece_cal": 0.3409,
+              "brier_cal": 0.3956,
+              "temp": 0.29,
+              "ood_auroc": null,
+              "head_latency_ms": 0.0332,
+              "confusion": [
+                [
+                  7,
+                  0
+                ],
+                [
+                  4,
+                  0
+                ]
+              ]
+            },
+            "softmax_linear": {
+              "acc": 0.5455,
+              "macro_f1": 0.4762,
+              "ece_raw": 0.0105,
+              "ece_cal": 0.2801,
+              "brier_cal": 0.3778,
+              "temp": 0.118,
+              "ood_auroc": null,
+              "head_latency_ms": 0.0061,
+              "confusion": [
+                [
+                  5,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "layer": 28,
+          "pct_model": 87.5,
+          "heads": {
+            "nearest_centroid": {
+              "acc": 0.8182,
+              "macro_f1": 0.8036,
+              "ece_raw": 0.3144,
+              "ece_cal": 0.2431,
+              "brier_cal": 0.4028,
+              "temp": 0.05,
+              "ood_auroc": null,
+              "head_latency_ms": 0.0117,
+              "confusion": [
+                [
+                  6,
+                  1
+                ],
+                [
+                  1,
+                  3
+                ]
+              ],
+              "cosine_margin": 0.0115
+            },
+            "ridge": {
+              "acc": 0.6364,
+              "macro_f1": 0.3889,
+              "ece_raw": 0.0775,
+              "ece_cal": 0.3082,
+              "brier_cal": 0.381,
+              "temp": 0.229,
+              "ood_auroc": null,
+              "head_latency_ms": 0.057,
+              "confusion": [
+                [
+                  7,
+                  0
+                ],
+                [
+                  4,
+                  0
+                ]
+              ]
+            },
+            "softmax_linear": {
+              "acc": 0.8182,
+              "macro_f1": 0.8036,
+              "ece_raw": 0.2899,
+              "ece_cal": 0.1867,
+              "brier_cal": 0.2288,
+              "temp": 0.05,
+              "ood_auroc": null,
+              "head_latency_ms": 0.0166,
+              "confusion": [
+                [
+                  6,
+                  1
+                ],
+                [
+                  1,
+                  3
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "layer": 32,
+          "pct_model": 100.0,
+          "heads": {
+            "nearest_centroid": {
+              "acc": 0.9091,
+              "macro_f1": 0.906,
+              "ece_raw": 0.4054,
+              "ece_cal": 0.3371,
+              "brier_cal": 0.3856,
+              "temp": 0.05,
+              "ood_auroc": null,
+              "head_latency_ms": 0.0152,
+              "confusion": [
+                [
+                  6,
+                  1
+                ],
+                [
+                  0,
+                  4
+                ]
+              ],
+              "cosine_margin": 0.013
+            },
+            "ridge": {
+              "acc": 0.6364,
+              "macro_f1": 0.3889,
+              "ece_raw": 0.0814,
+              "ece_cal": 0.2888,
+              "brier_cal": 0.3574,
+              "temp": 0.17,
+              "ood_auroc": null,
+              "head_latency_ms": 0.0851,
+              "confusion": [
+                [
+                  7,
+                  0
+                ],
+                [
+                  4,
+                  0
+                ]
+              ]
+            },
+            "softmax_linear": {
+              "acc": 0.9091,
+              "macro_f1": 0.906,
+              "ece_raw": 0.3804,
+              "ece_cal": 0.076,
+              "brier_cal": 0.1671,
+              "temp": 0.05,
+              "ood_auroc": null,
+              "head_latency_ms": 0.0166,
+              "confusion": [
+                [
+                  6,
+                  1
+                ],
+                [
+                  0,
+                  4
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

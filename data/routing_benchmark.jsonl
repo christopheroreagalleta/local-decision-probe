@@ -1,0 +1,100 @@
+{"split": "train", "label": "chat_simple", "is_ood": false, "text": "Hola, ¿cómo estás hoy?"}
+{"split": "train", "label": "chat_simple", "is_ood": false, "text": "Gracias por la explicación, me quedó muy claro."}
+{"split": "train", "label": "chat_simple", "is_ood": false, "text": "Buenos días, ¿listo para empezar?"}
+{"split": "train", "label": "chat_simple", "is_ood": false, "text": "Resume en dos líneas lo que acabamos de hablar."}
+{"split": "train", "label": "chat_simple", "is_ood": false, "text": "¿Qué hora recomiendas hacer la pausa para comer?"}
+{"split": "train", "label": "chat_simple", "is_ood": false, "text": "Explícame qué significa un callback en palabras sencillas."}
+{"split": "train", "label": "chat_simple", "is_ood": false, "text": "¿Cuál es la diferencia entre RAM y VRAM?"}
+{"split": "train", "label": "chat_simple", "is_ood": false, "text": "Dame tres ideas rápidas para nombrar un repositorio."}
+{"split": "train", "label": "chat_simple", "is_ood": false, "text": "Perfecto, así déjalo por hoy."}
+{"split": "train", "label": "chat_simple", "is_ood": false, "text": "¿Me puedes traducir esta oración al inglés?"}
+{"split": "train", "label": "chat_simple", "is_ood": false, "text": "¿Por qué se llama overfitting?"}
+{"split": "train", "label": "chat_simple", "is_ood": false, "text": "Cuéntame un dato curioso sobre las GPU."}
+{"split": "train", "label": "lectura_codigo", "is_ood": false, "text": "Lee las líneas 40 a 90 de src/server.py y dime qué hace."}
+{"split": "train", "label": "lectura_codigo", "is_ood": false, "text": "Busca en todo el repo dónde se define la función parse_header."}
+{"split": "train", "label": "lectura_codigo", "is_ood": false, "text": "Muéstrame la estructura de carpetas del proyecto."}
+{"split": "train", "label": "lectura_codigo", "is_ood": false, "text": "Revisa qué archivos importan memory_store.py."}
+{"split": "train", "label": "lectura_codigo", "is_ood": false, "text": "¿Qué parámetros recibe el constructor de GGUFModel?"}
+{"split": "train", "label": "lectura_codigo", "is_ood": false, "text": "Abre config.json y verifica qué puerto está configurado."}
+{"split": "train", "label": "lectura_codigo", "is_ood": false, "text": "Inspecciona el archivo tests/test_auth.py sin modificar nada."}
+{"split": "train", "label": "lectura_codigo", "is_ood": false, "text": "Lista todos los endpoints expuestos en app/main.py."}
+{"split": "train", "label": "lectura_codigo", "is_ood": false, "text": "Encuentra todas las apariciones de TODO en el directorio src."}
+{"split": "train", "label": "lectura_codigo", "is_ood": false, "text": "Explícame paso a paso cómo funciona el método get_rows."}
+{"split": "train", "label": "lectura_codigo", "is_ood": false, "text": "Revisa el git diff actual antes de decidir si hacemos commit."}
+{"split": "train", "label": "lectura_codigo", "is_ood": false, "text": "Consulta qué versión de numpy está fijada en pyproject.toml."}
+{"split": "train", "label": "edicion_codigo", "is_ood": false, "text": "Agrega un parámetro timeout=30 a la función fetch_data en client.py."}
+{"split": "train", "label": "edicion_codigo", "is_ood": false, "text": "Renombra la variable w_gt a w_gate en analisis_multivariante.py."}
+{"split": "train", "label": "edicion_codigo", "is_ood": false, "text": "Cambia el color de fondo del botón guardar a azul en index.html."}
+{"split": "train", "label": "edicion_codigo", "is_ood": false, "text": "Crea un archivo utils.py con una función para limpiar strings."}
+{"split": "train", "label": "edicion_codigo", "is_ood": false, "text": "Actualiza el README.md añadiendo la sección de instalación."}
+{"split": "train", "label": "edicion_codigo", "is_ood": false, "text": "Mueve el import de json al inicio del archivo server.py."}
+{"split": "train", "label": "edicion_codigo", "is_ood": false, "text": "Elimina el bloque de código comentado en la línea 120 de main.py."}
+{"split": "train", "label": "edicion_codigo", "is_ood": false, "text": "Agrega docstrings en español a los tres métodos de CacheStore."}
+{"split": "train", "label": "edicion_codigo", "is_ood": false, "text": "Implementa un endpoint GET /health que devuelva {'ok': True}."}
+{"split": "train", "label": "edicion_codigo", "is_ood": false, "text": "Añade validación para rechazar listas vacías en normalize_vec."}
+{"split": "train", "label": "edicion_codigo", "is_ood": false, "text": "Extrae la lógica de formato de fechas a una función auxiliar."}
+{"split": "train", "label": "edicion_codigo", "is_ood": false, "text": "Cambia el tamaño de chunk de 8192 a 16384 en extract.py."}
+{"split": "train", "label": "debug_complejo", "is_ood": false, "text": "pytest falla con BufferError: cannot close exported pointers exist al salir del mmap."}
+{"split": "train", "label": "debug_complejo", "is_ood": false, "text": "El servidor se cuelga en el puerto 8765 después de cancelar un stream NDJSON."}
+{"split": "train", "label": "debug_complejo", "is_ood": false, "text": "Me da CUDA out of memory solo cuando el contexto supera 8192 tokens con qwen3.5."}
+{"split": "train", "label": "debug_complejo", "is_ood": false, "text": "Traceback en torch._dynamo: shape mismatch (4, 16, 128) vs (4, 32, 128) en el bloque SSM."}
+{"split": "train", "label": "debug_complejo", "is_ood": false, "text": "El modelo devuelve predicciones NaN después de la capa 19 al des-cuantizar Q4_K."}
+{"split": "train", "label": "debug_complejo", "is_ood": false, "text": "Hay una condición de carrera entre el hilo summarizer y la escritura de memoria JSON."}
+{"split": "train", "label": "debug_complejo", "is_ood": false, "text": "La extensión de VS Code pierde el historial cada vez que cambio de pestaña."}
+{"split": "train", "label": "debug_complejo", "is_ood": false, "text": "Error intermitente de ImportError: Windows App Control bloqueó la DLL de sklearn."}
+{"split": "train", "label": "debug_complejo", "is_ood": false, "text": "El gradiente explota en el paso 400 cuando activo flash attention en fp16."}
+{"split": "train", "label": "debug_complejo", "is_ood": false, "text": "El forward pass de Qwen predice tokens basura en vez de Paris tras aplicar RoPE."}
+{"split": "train", "label": "debug_complejo", "is_ood": false, "text": "Mi WebView no recibe eventos SSE cuando el proxy local cierra la conexión idle."}
+{"split": "train", "label": "debug_complejo", "is_ood": false, "text": "La pérdida de validación se queda plana en 1.0986 durante 20 épocas seguidas."}
+{"split": "val", "label": "chat_simple", "is_ood": false, "text": "Buenas tardes, ¿en qué nos quedamos ayer?"}
+{"split": "val", "label": "chat_simple", "is_ood": false, "text": "¿Qué ventajas tiene usar quantización de 4 bits?"}
+{"split": "val", "label": "chat_simple", "is_ood": false, "text": "Dame una analogía corta para explicar qué es un embedding."}
+{"split": "val", "label": "chat_simple", "is_ood": false, "text": "Excelente, muchas gracias por tu tiempo."}
+{"split": "val", "label": "chat_simple", "is_ood": false, "text": "¿Me recomiendas trabajar esto en Python o en Rust?"}
+{"split": "val", "label": "lectura_codigo", "is_ood": false, "text": "Enséñame qué devuelve la función load_vocab en gguf_reader.py."}
+{"split": "val", "label": "lectura_codigo", "is_ood": false, "text": "Ubica dónde se declara el middleware de autenticación."}
+{"split": "val", "label": "lectura_codigo", "is_ood": false, "text": "Verifica si existe el archivo .env.example en la raíz."}
+{"split": "val", "label": "lectura_codigo", "is_ood": false, "text": "Revisa cuántas líneas tiene actualmente el módulo metrics.py."}
+{"split": "val", "label": "lectura_codigo", "is_ood": false, "text": "Busca dónde se llama a taskkill dentro de extension.ts."}
+{"split": "val", "label": "edicion_codigo", "is_ood": false, "text": "Añade un botón de copiar código en cada bloque markdown del UI."}
+{"split": "val", "label": "edicion_codigo", "is_ood": false, "text": "Corrige el typo 'sparce' por 'sparse' en el archivo de notas."}
+{"split": "val", "label": "edicion_codigo", "is_ood": false, "text": "Escribe una prueba unitaria para validar dequantize_q4_k."}
+{"split": "val", "label": "edicion_codigo", "is_ood": false, "text": "Sube el límite de memoria cache de 100 a 500 entradas en store.py."}
+{"split": "val", "label": "edicion_codigo", "is_ood": false, "text": "Inserta un log con el tiempo de ejecución al final de main()."}
+{"split": "val", "label": "debug_complejo", "is_ood": false, "text": "Después de actualizar Ollama, el modelo carga 78% en CPU y cae a 11 tok/s."}
+{"split": "val", "label": "debug_complejo", "is_ood": false, "text": "Al hacer merge quedaron tres conflictos silenciosos que rompen los tests de integración."}
+{"split": "val", "label": "debug_complejo", "is_ood": false, "text": "El deadlock ocurre únicamente cuando dos peticiones llaman a /api/cancel al mismo tiempo."}
+{"split": "val", "label": "debug_complejo", "is_ood": false, "text": "La salida de logit se desplaza 10x cuando cambio de batch_size=1 a batch_size=4."}
+{"split": "val", "label": "debug_complejo", "is_ood": false, "text": "Fuga de memoria: la RAM sube 2 GB por cada iteración del bucle de evaluación."}
+{"split": "test", "label": "chat_simple", "is_ood": false, "text": "que onda chief, como ves si le seguimos mañana?"}
+{"split": "test", "label": "chat_simple", "is_ood": false, "text": "En cristiano, ¿para qué sirve la temperatura en un LLM?"}
+{"split": "test", "label": "chat_simple", "is_ood": false, "text": "ok perfecto ya entendi todo"}
+{"split": "test", "label": "chat_simple", "is_ood": false, "text": "¿Cómo describirías un transformer a alguien de finanzas?"}
+{"split": "test", "label": "chat_simple", "is_ood": false, "text": "¿Conviene más leer documentación o probar directo en local?"}
+{"split": "test", "label": "chat_simple", "is_ood": false, "text": "Saludos, hoy sí traigo ganas de aprender algo nuevo."}
+{"split": "test", "label": "lectura_codigo", "is_ood": false, "text": "dime rapido donde se guarda el json de resultados sin tocar nada"}
+{"split": "test", "label": "lectura_codigo", "is_ood": false, "text": "¿Qué clases hereda BaseExtractor en src/extractor.py?"}
+{"split": "test", "label": "lectura_codigo", "is_ood": false, "text": "Checa porfa los últimos 5 commits del repo."}
+{"split": "test", "label": "lectura_codigo", "is_ood": false, "text": "Solo dime si la función compute_ece maneja bines vacíos."}
+{"split": "test", "label": "lectura_codigo", "is_ood": false, "text": "Muéstrame qué dependencias externas usa el frontend."}
+{"split": "test", "label": "lectura_codigo", "is_ood": false, "text": "Revisa el contenido de results/summary.csv y dame el máximo."}
+{"split": "test", "label": "edicion_codigo", "is_ood": false, "text": "ponle dark mode al explorador html usando la paleta actual"}
+{"split": "test", "label": "edicion_codigo", "is_ood": false, "text": "Actualiza la versión en package.json de 0.1.0 a 0.2.0."}
+{"split": "test", "label": "edicion_codigo", "is_ood": false, "text": "Agrega manejo de KeyboardInterrupt limpio en el loop principal."}
+{"split": "test", "label": "edicion_codigo", "is_ood": false, "text": "Separa las constantes de configuración en un nuevo archivo config.py."}
+{"split": "test", "label": "edicion_codigo", "is_ood": false, "text": "Cambia el título de la presentación a 'Destripé una IA'."}
+{"split": "test", "label": "edicion_codigo", "is_ood": false, "text": "Filtra las cadenas vacías antes de calcular el promedio en stats.py."}
+{"split": "test", "label": "debug_complejo", "is_ood": false, "text": "no inventes se congelo la app cuando mande dos mensajes seguidos en el stream"}
+{"split": "test", "label": "debug_complejo", "is_ood": false, "text": "Segfault al intentar liberar el buffer CUDA después de ejecutar torch.compile."}
+{"split": "test", "label": "debug_complejo", "is_ood": false, "text": "La precisión cae de 94% a 33% únicamente cuando evalúo en Windows con CRLF."}
+{"split": "test", "label": "debug_complejo", "is_ood": false, "text": "El contenedor Docker reinicia en loop con exit code 137 por OOM killer."}
+{"split": "test", "label": "debug_complejo", "is_ood": false, "text": "Los pesos des-cuantizados de Q6_K tienen error máximo de 14.2 frente a llama.cpp."}
+{"split": "test", "label": "debug_complejo", "is_ood": false, "text": "RuntimeError: Expected all tensors to be on the same device, found cuda:0 and cpu."}
+{"split": "ood", "label": "ood", "is_ood": true, "text": "Receta rápida de chilaquiles verdes con pollo para cuatro personas."}
+{"split": "ood", "label": "ood", "is_ood": true, "text": "¿A qué hora juega la selección de México el próximo domingo?"}
+{"split": "ood", "label": "ood", "is_ood": true, "text": "Traduce al japonés: la lluvia en mayo es muy tranquila."}
+{"split": "ood", "label": "ood", "is_ood": true, "text": "Dame un itinerario de tres días para visitar Oaxaca con poco presupuesto."}
+{"split": "ood", "label": "ood", "is_ood": true, "text": "¿Cuál es la capital de Australia y en qué continente está?"}
+{"split": "ood", "label": "ood", "is_ood": true, "text": "12345 67890 ??? !!! ..."}
+{"split": "ood", "label": "ood", "is_ood": true, "text": "asdfghjkl qwerty zxcvbn"}
+{"split": "ood", "label": "ood", "is_ood": true, "text": "Escribe un haiku breve sobre el café caliente en la mañana."}
