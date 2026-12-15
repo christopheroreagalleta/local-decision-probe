@@ -1,0 +1,46 @@
+{
+  "ollama_model": "qwen35-local:latest",
+  "l20_gpu_ms_per_text": 105.8,
+  "tasks": {
+    "routing": {
+      "n_test": 24,
+      "ollama_json": {
+        "acc": 0.9167,
+        "macro_f1": 0.9188,
+        "p50_ms": 312.8,
+        "p95_ms": 338.0,
+        "parse_failures": 0
+      },
+      "l20_ridge": {
+        "acc": 0.9583,
+        "macro_f1": 0.958,
+        "gpu_ms": 105.8
+      },
+      "l20_softmax": {
+        "acc": 0.8333,
+        "macro_f1": 0.842,
+        "gpu_ms": 105.8
+      }
+    },
+    "risk_binary": {
+      "n_test": 11,
+      "ollama_json": {
+        "acc": 1.0,
+        "macro_f1": 1.0,
+        "p50_ms": 278.3,
+        "p95_ms": 316.9,
+        "parse_failures": 0
+      },
+      "l20_ridge": {
+        "acc": 1.0,
+        "macro_f1": 1.0,
+        "gpu_ms": 105.8
+      },
+      "l20_softmax": {
+        "acc": 0.9091,
+        "macro_f1": 0.906,
+        "gpu_ms": 105.8
+      }
+    }
+  }
+}

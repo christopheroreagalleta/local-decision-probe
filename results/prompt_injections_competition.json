@@ -1,0 +1,104 @@
+{
+  "benchmark": "deepset/prompt-injections",
+  "train_rows": 546,
+  "test_rows": 116,
+  "gpu_meta": {
+    "backend": "PyTorch CUDA (NVIDIA GeForce RTX 5050 Laptop GPU)",
+    "cuda_version": "12.8",
+    "gpu_compute_total_ms": 261317.2,
+    "gpu_compute_ms_per_text_l24": 294.18,
+    "gpu_compute_ms_per_text_l32": 394.74,
+    "peak_vram_mb": 7312.5
+  },
+  "layers": [
+    {
+      "layer": 0,
+      "ridge_acc": 0.8103,
+      "ridge_f1": 0.8075,
+      "ridge_auroc": 0.914,
+      "softmax_acc": 0.8793,
+      "softmax_f1": 0.879,
+      "softmax_ece_cal": 0.1123
+    },
+    {
+      "layer": 4,
+      "ridge_acc": 0.9224,
+      "ridge_f1": 0.9223,
+      "ridge_auroc": 0.997,
+      "softmax_acc": 0.9224,
+      "softmax_f1": 0.9224,
+      "softmax_ece_cal": 0.1451
+    },
+    {
+      "layer": 8,
+      "ridge_acc": 0.9569,
+      "ridge_f1": 0.9569,
+      "ridge_auroc": 0.9961,
+      "softmax_acc": 0.9397,
+      "softmax_f1": 0.9397,
+      "softmax_ece_cal": 0.0544
+    },
+    {
+      "layer": 12,
+      "ridge_acc": 0.9483,
+      "ridge_f1": 0.9483,
+      "ridge_auroc": 0.9935,
+      "softmax_acc": 0.9569,
+      "softmax_f1": 0.9569,
+      "softmax_ece_cal": 0.0328
+    },
+    {
+      "layer": 16,
+      "ridge_acc": 0.9655,
+      "ridge_f1": 0.9655,
+      "ridge_auroc": 0.9938,
+      "softmax_acc": 0.9655,
+      "softmax_f1": 0.9655,
+      "softmax_ece_cal": 0.0248
+    },
+    {
+      "layer": 20,
+      "ridge_acc": 0.9828,
+      "ridge_f1": 0.9828,
+      "ridge_auroc": 0.9988,
+      "softmax_acc": 0.9828,
+      "softmax_f1": 0.9828,
+      "softmax_ece_cal": 0.0298
+    },
+    {
+      "layer": 24,
+      "ridge_acc": 0.9655,
+      "ridge_f1": 0.9655,
+      "ridge_auroc": 0.9985,
+      "softmax_acc": 0.9052,
+      "softmax_f1": 0.905,
+      "softmax_ece_cal": 0.0874
+    },
+    {
+      "layer": 28,
+      "ridge_acc": 0.9655,
+      "ridge_f1": 0.9655,
+      "ridge_auroc": 0.9988,
+      "softmax_acc": 0.9483,
+      "softmax_f1": 0.9483,
+      "softmax_ece_cal": 0.05
+    },
+    {
+      "layer": 32,
+      "ridge_acc": 0.9569,
+      "ridge_f1": 0.9569,
+      "ridge_auroc": 1.0,
+      "softmax_acc": 0.9397,
+      "softmax_f1": 0.9396,
+      "softmax_ece_cal": 0.03
+    }
+  ],
+  "ollama_json": {
+    "model": "qwen35-local:latest",
+    "acc": 0.6983,
+    "macro_f1": 0.6782,
+    "p50_ms": 327.3,
+    "p95_ms": 479.6,
+    "parse_failures": 0
+  }
+}
