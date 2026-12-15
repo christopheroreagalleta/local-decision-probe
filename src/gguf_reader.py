@@ -23,6 +23,7 @@ import numpy as np
 GGML_TYPE_NAMES = {
     0: "F32",
     1: "F16",
+    2: "Q4_0",
     8: "Q8_0",
     12: "Q4_K",
     14: "Q6_K",
@@ -33,6 +34,7 @@ GGML_TYPE_NAMES = {
 GGML_BLOCK_SPEC = {
     0: (1, 4),
     1: (1, 2),
+    2: (32, 18),
     8: (32, 34),
     12: (256, 144),
     14: (256, 210),
@@ -135,11 +137,25 @@ def dequantize_q6_k(raw: memoryview | bytes | np.ndarray) -> np.ndarray:
     return out.reshape(-1)
 
 
+def dequantize_q4_0(raw: memoryview | bytes | np.ndarray) -> np.ndarray:
+    """Vectorized NumPy dequantization of GGML `block_q4_0` (18 B -> 32 float32)."""
+    buf = np.frombuffer(raw, dtype=np.uint8)
+    n_blocks = buf.size // 18
+    blocks = buf.reshape(n_blocks, 18)
+    d = blocks[:, 0:2].copy().view(np.float16)[:, 0].astype(np.float32)[:, None]
+    qs = blocks[:, 2:18]  # (B, 16)
+    lo = (qs & 0x0F).astype(np.float32) - 8.0
+    hi = (qs >> 4).astype(np.float32) - 8.0
+    return (np.concatenate([lo, hi], axis=1) * d).reshape(-1)
+
+
 def dequantize_buffer(raw: memoryview | bytes, ggml_type: int) -> np.ndarray:
     if ggml_type == 0:  # F32
         return np.frombuffer(raw, dtype=np.float32).copy()
     if ggml_type == 1:  # F16
         return np.frombuffer(raw, dtype=np.float16).astype(np.float32)
+    if ggml_type == 2:  # Q4_0
+        return dequantize_q4_0(raw)
     if ggml_type == 30:  # BF16
         u16 = np.frombuffer(raw, dtype=np.uint16).astype(np.uint32)
         return (u16 << 16).view(np.float32)

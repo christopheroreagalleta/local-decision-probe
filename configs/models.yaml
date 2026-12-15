@@ -36,12 +36,11 @@ models:
       core_3: "results/gemma4/gemma4_all_states_sweep.npz"
     enabled: true
 
-  # Plantillas listas para cuando descargues el modelo en Ollama y agregues su extractor:
   llama3_8b:
-    display_name: "Llama 3 8B"
+    display_name: "Llama 3.1 8B"
     architecture: "32L · Transformer denso (GQA + SwiGLU + RoPE)"
     family: "dense_transformer"
-    ollama_repo: "llama3"
+    ollama_repo: "llama3.1"
     ollama_tag: "8b"
     extractor: "extractors.llama3:extract_llama3_sweep_states"
     num_layers: 32
@@ -50,23 +49,23 @@ models:
     chunk_size: 160
     results_dir: "results/llama3"
     cache_files:
-      prompt_injections: "results/llama3/llama3_prompt_injections_states.npz"
-      core_3: "results/llama3/llama3_all_states_sweep.npz"
-    enabled: false
+      prompt_injections: "results/llama3/prompt_injections_states.npz"
+      core_3: "results/llama3/all_states_sweep.npz"
+    enabled: true
 
   deepseek_moe:
-    display_name: "DeepSeek MoE"
-    architecture: "MoE · Mixture-of-Experts (routing disperso)"
+    display_name: "DeepSeek V2 16B (MoE)"
+    architecture: "27L · MoE (64 exp + 2 sh, top-6) + MLA"
     family: "moe"
-    ollama_repo: "deepseek-r1"
-    ollama_tag: "8b"
-    extractor: "extractors.deepseek:extract_deepseek_sweep_states"
-    num_layers: 32
-    hidden_dim: 4096
-    sweep_layers: [0, 4, 8, 12, 16, 20, 24, 28, 32]
+    ollama_repo: "deepseek-v2"
+    ollama_tag: "16b"
+    extractor: "extractors.deepseek_v2:extract_deepseek_sweep_states"
+    num_layers: 27
+    hidden_dim: 2048
+    sweep_layers: [0, 4, 8, 12, 16, 20, 24, 27]
     chunk_size: 160
     results_dir: "results/deepseek"
     cache_files:
-      prompt_injections: "results/deepseek/deepseek_prompt_injections_states.npz"
-      core_3: "results/deepseek/deepseek_all_states_sweep.npz"
-    enabled: false
+      prompt_injections: "results/deepseek/prompt_injections_states.npz"
+      core_3: "results/deepseek/all_states_sweep.npz"
+    enabled: true

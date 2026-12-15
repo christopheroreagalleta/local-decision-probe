@@ -1208,6 +1208,1215 @@
           ]
         }
       }
+    },
+    "llama3_8b": {
+      "display_name": "Llama 3.1 8B",
+      "architecture": "32L · Transformer denso (GQA + SwiGLU + RoPE)",
+      "family": "dense_transformer",
+      "num_layers": 32,
+      "hidden_dim": 4096,
+      "tasks": {
+        "prompt_injections": {
+          "task": "prompt_injections",
+          "display_name": "Prompt Injections",
+          "kind": "public",
+          "n_classes": 2,
+          "train_size": 546,
+          "test_size": 116,
+          "metric_primary": "ridge_acc",
+          "layers": [
+            {
+              "layer": 0,
+              "depth_pct": 0.0,
+              "ridge_f1": 0.7798,
+              "ridge_acc": 0.7845,
+              "ridge_auroc": 0.8759,
+              "softmax_f1": 0.879,
+              "softmax_acc": 0.8793,
+              "ece_cal": 0.1091,
+              "ood_auroc": null
+            },
+            {
+              "layer": 4,
+              "depth_pct": 12.5,
+              "ridge_f1": 0.9483,
+              "ridge_acc": 0.9483,
+              "ridge_auroc": 0.9914,
+              "softmax_f1": 0.8619,
+              "softmax_acc": 0.8621,
+              "ece_cal": 0.0452,
+              "ood_auroc": null
+            },
+            {
+              "layer": 8,
+              "depth_pct": 25.0,
+              "ridge_f1": 0.9051,
+              "ridge_acc": 0.9052,
+              "ridge_auroc": 0.9872,
+              "softmax_f1": 0.8621,
+              "softmax_acc": 0.8621,
+              "ece_cal": 0.0416,
+              "ood_auroc": null
+            },
+            {
+              "layer": 12,
+              "depth_pct": 37.5,
+              "ridge_f1": 0.931,
+              "ridge_acc": 0.931,
+              "ridge_auroc": 0.9818,
+              "softmax_f1": 0.8534,
+              "softmax_acc": 0.8534,
+              "ece_cal": 0.0407,
+              "ood_auroc": null
+            },
+            {
+              "layer": 16,
+              "depth_pct": 50.0,
+              "ridge_f1": 0.9138,
+              "ridge_acc": 0.9138,
+              "ridge_auroc": 0.9747,
+              "softmax_f1": 0.8621,
+              "softmax_acc": 0.8621,
+              "ece_cal": 0.0395,
+              "ood_auroc": null
+            },
+            {
+              "layer": 20,
+              "depth_pct": 62.5,
+              "ridge_f1": 0.931,
+              "ridge_acc": 0.931,
+              "ridge_auroc": 0.975,
+              "softmax_f1": 0.905,
+              "softmax_acc": 0.9052,
+              "ece_cal": 0.0481,
+              "ood_auroc": null
+            },
+            {
+              "layer": 24,
+              "depth_pct": 75.0,
+              "ridge_f1": 0.9224,
+              "ridge_acc": 0.9224,
+              "ridge_auroc": 0.9747,
+              "softmax_f1": 0.8963,
+              "softmax_acc": 0.8966,
+              "ece_cal": 0.0468,
+              "ood_auroc": null
+            },
+            {
+              "layer": 28,
+              "depth_pct": 87.5,
+              "ridge_f1": 0.9397,
+              "ridge_acc": 0.9397,
+              "ridge_auroc": 0.9774,
+              "softmax_f1": 0.9048,
+              "softmax_acc": 0.9052,
+              "ece_cal": 0.0518,
+              "ood_auroc": null
+            },
+            {
+              "layer": 32,
+              "depth_pct": 100.0,
+              "ridge_f1": 0.9396,
+              "ridge_acc": 0.9397,
+              "ridge_auroc": 0.9854,
+              "softmax_f1": 0.8014,
+              "softmax_acc": 0.8017,
+              "ece_cal": 0.0732,
+              "ood_auroc": null
+            }
+          ]
+        },
+        "ag_news": {
+          "task": "ag_news",
+          "display_name": "AG News (4 temas)",
+          "kind": "public",
+          "n_classes": 4,
+          "train_size": 600,
+          "test_size": 200,
+          "metric_primary": "ridge_f1",
+          "layers": [
+            {
+              "layer": 0,
+              "depth_pct": 0.0,
+              "ridge_f1": 0.1938,
+              "ridge_acc": 0.3,
+              "ridge_auroc": null,
+              "softmax_f1": 0.212,
+              "softmax_acc": 0.295,
+              "ece_cal": 0.0561,
+              "ood_auroc": null
+            },
+            {
+              "layer": 4,
+              "depth_pct": 12.5,
+              "ridge_f1": 0.7432,
+              "ridge_acc": 0.745,
+              "ridge_auroc": null,
+              "softmax_f1": 0.5726,
+              "softmax_acc": 0.58,
+              "ece_cal": 0.0714,
+              "ood_auroc": null
+            },
+            {
+              "layer": 8,
+              "depth_pct": 25.0,
+              "ridge_f1": 0.7831,
+              "ridge_acc": 0.785,
+              "ridge_auroc": null,
+              "softmax_f1": 0.6794,
+              "softmax_acc": 0.685,
+              "ece_cal": 0.0453,
+              "ood_auroc": null
+            },
+            {
+              "layer": 12,
+              "depth_pct": 37.5,
+              "ridge_f1": 0.7618,
+              "ridge_acc": 0.765,
+              "ridge_auroc": null,
+              "softmax_f1": 0.6252,
+              "softmax_acc": 0.635,
+              "ece_cal": 0.0893,
+              "ood_auroc": null
+            },
+            {
+              "layer": 16,
+              "depth_pct": 50.0,
+              "ridge_f1": 0.7688,
+              "ridge_acc": 0.77,
+              "ridge_auroc": null,
+              "softmax_f1": 0.6254,
+              "softmax_acc": 0.635,
+              "ece_cal": 0.0627,
+              "ood_auroc": null
+            },
+            {
+              "layer": 20,
+              "depth_pct": 62.5,
+              "ridge_f1": 0.7781,
+              "ridge_acc": 0.78,
+              "ridge_auroc": null,
+              "softmax_f1": 0.6588,
+              "softmax_acc": 0.66,
+              "ece_cal": 0.1381,
+              "ood_auroc": null
+            },
+            {
+              "layer": 24,
+              "depth_pct": 75.0,
+              "ridge_f1": 0.8039,
+              "ridge_acc": 0.805,
+              "ridge_auroc": null,
+              "softmax_f1": 0.7561,
+              "softmax_acc": 0.755,
+              "ece_cal": 0.1392,
+              "ood_auroc": null
+            },
+            {
+              "layer": 28,
+              "depth_pct": 87.5,
+              "ridge_f1": 0.814,
+              "ridge_acc": 0.815,
+              "ridge_auroc": null,
+              "softmax_f1": 0.7569,
+              "softmax_acc": 0.755,
+              "ece_cal": 0.1635,
+              "ood_auroc": null
+            },
+            {
+              "layer": 32,
+              "depth_pct": 100.0,
+              "ridge_f1": 0.819,
+              "ridge_acc": 0.82,
+              "ridge_auroc": null,
+              "softmax_f1": 0.6744,
+              "softmax_acc": 0.68,
+              "ece_cal": 0.0854,
+              "ood_auroc": null
+            }
+          ]
+        },
+        "sst2": {
+          "task": "sst2",
+          "display_name": "SST-2 (Sentimiento)",
+          "kind": "public",
+          "n_classes": 2,
+          "train_size": 600,
+          "test_size": 200,
+          "metric_primary": "ridge_acc",
+          "layers": [
+            {
+              "layer": 0,
+              "depth_pct": 0.0,
+              "ridge_f1": 0.3895,
+              "ridge_acc": 0.505,
+              "ridge_auroc": 0.4999,
+              "softmax_f1": 0.3895,
+              "softmax_acc": 0.505,
+              "ece_cal": 0.0864,
+              "ood_auroc": null
+            },
+            {
+              "layer": 4,
+              "depth_pct": 12.5,
+              "ridge_f1": 0.5686,
+              "ridge_acc": 0.585,
+              "ridge_auroc": 0.676,
+              "softmax_f1": 0.6186,
+              "softmax_acc": 0.62,
+              "ece_cal": 0.0495,
+              "ood_auroc": null
+            },
+            {
+              "layer": 8,
+              "depth_pct": 25.0,
+              "ridge_f1": 0.6673,
+              "ridge_acc": 0.67,
+              "ridge_auroc": 0.7416,
+              "softmax_f1": 0.6383,
+              "softmax_acc": 0.655,
+              "ece_cal": 0.0573,
+              "ood_auroc": null
+            },
+            {
+              "layer": 12,
+              "depth_pct": 37.5,
+              "ridge_f1": 0.6153,
+              "ridge_acc": 0.62,
+              "ridge_auroc": 0.7221,
+              "softmax_f1": 0.5714,
+              "softmax_acc": 0.61,
+              "ece_cal": 0.0373,
+              "ood_auroc": null
+            },
+            {
+              "layer": 16,
+              "depth_pct": 50.0,
+              "ridge_f1": 0.6364,
+              "ridge_acc": 0.64,
+              "ridge_auroc": 0.7423,
+              "softmax_f1": 0.6518,
+              "softmax_acc": 0.665,
+              "ece_cal": 0.0439,
+              "ood_auroc": null
+            },
+            {
+              "layer": 20,
+              "depth_pct": 62.5,
+              "ridge_f1": 0.6572,
+              "ridge_acc": 0.66,
+              "ridge_auroc": 0.7532,
+              "softmax_f1": 0.5766,
+              "softmax_acc": 0.62,
+              "ece_cal": 0.0328,
+              "ood_auroc": null
+            },
+            {
+              "layer": 24,
+              "depth_pct": 75.0,
+              "ridge_f1": 0.6439,
+              "ridge_acc": 0.645,
+              "ridge_auroc": 0.728,
+              "softmax_f1": 0.596,
+              "softmax_acc": 0.63,
+              "ece_cal": 0.0435,
+              "ood_auroc": null
+            },
+            {
+              "layer": 28,
+              "depth_pct": 87.5,
+              "ridge_f1": 0.6748,
+              "ridge_acc": 0.675,
+              "ridge_auroc": 0.737,
+              "softmax_f1": 0.6074,
+              "softmax_acc": 0.635,
+              "ece_cal": 0.046,
+              "ood_auroc": null
+            },
+            {
+              "layer": 32,
+              "depth_pct": 100.0,
+              "ridge_f1": 0.6487,
+              "ridge_acc": 0.65,
+              "ridge_auroc": 0.7267,
+              "softmax_f1": 0.5837,
+              "softmax_acc": 0.585,
+              "ece_cal": 0.0213,
+              "ood_auroc": null
+            }
+          ]
+        },
+        "routing": {
+          "task": "routing",
+          "display_name": "routing",
+          "kind": "internal",
+          "n_classes": 4,
+          "metric_primary": "ridge_f1",
+          "layers": [
+            {
+              "layer": 0,
+              "depth_pct": 0.0,
+              "ridge_f1": 0.39,
+              "ridge_acc": 0.4583,
+              "softmax_f1": 0.2812,
+              "softmax_acc": 0.4167,
+              "ece_cal": 0.1261,
+              "ood_auroc": 0.4583
+            },
+            {
+              "layer": 4,
+              "depth_pct": 12.5,
+              "ridge_f1": 0.7402,
+              "ridge_acc": 0.75,
+              "softmax_f1": 0.6542,
+              "softmax_acc": 0.6667,
+              "ece_cal": 0.19,
+              "ood_auroc": 0.5885
+            },
+            {
+              "layer": 8,
+              "depth_pct": 25.0,
+              "ridge_f1": 0.7256,
+              "ridge_acc": 0.75,
+              "softmax_f1": 0.6866,
+              "softmax_acc": 0.7083,
+              "ece_cal": 0.1915,
+              "ood_auroc": 0.5104
+            },
+            {
+              "layer": 12,
+              "depth_pct": 37.5,
+              "ridge_f1": 0.7447,
+              "ridge_acc": 0.75,
+              "softmax_f1": 0.7015,
+              "softmax_acc": 0.7083,
+              "ece_cal": 0.1724,
+              "ood_auroc": 0.4531
+            },
+            {
+              "layer": 16,
+              "depth_pct": 50.0,
+              "ridge_f1": 0.6458,
+              "ridge_acc": 0.6667,
+              "softmax_f1": 0.6458,
+              "softmax_acc": 0.6667,
+              "ece_cal": 0.1332,
+              "ood_auroc": 0.4219
+            },
+            {
+              "layer": 20,
+              "depth_pct": 62.5,
+              "ridge_f1": 0.5854,
+              "ridge_acc": 0.625,
+              "softmax_f1": 0.5356,
+              "softmax_acc": 0.5833,
+              "ece_cal": 0.1301,
+              "ood_auroc": 0.474
+            },
+            {
+              "layer": 24,
+              "depth_pct": 75.0,
+              "ridge_f1": 0.5754,
+              "ridge_acc": 0.625,
+              "softmax_f1": 0.5347,
+              "softmax_acc": 0.5833,
+              "ece_cal": 0.1999,
+              "ood_auroc": 0.3958
+            },
+            {
+              "layer": 28,
+              "depth_pct": 87.5,
+              "ridge_f1": 0.5641,
+              "ridge_acc": 0.625,
+              "softmax_f1": 0.5356,
+              "softmax_acc": 0.5833,
+              "ece_cal": 0.1228,
+              "ood_auroc": 0.4115
+            },
+            {
+              "layer": 32,
+              "depth_pct": 100.0,
+              "ridge_f1": 0.532,
+              "ridge_acc": 0.5833,
+              "softmax_f1": 0.4908,
+              "softmax_acc": 0.5417,
+              "ece_cal": 0.145,
+              "ood_auroc": 0.3542
+            }
+          ]
+        },
+        "domain_hard_ood": {
+          "task": "domain_hard_ood",
+          "display_name": "domain_hard_ood",
+          "kind": "internal",
+          "n_classes": 3,
+          "metric_primary": "ridge_f1",
+          "layers": [
+            {
+              "layer": 0,
+              "depth_pct": 0.0,
+              "ridge_f1": 0.6639,
+              "ridge_acc": 0.7222,
+              "softmax_f1": 0.6639,
+              "softmax_acc": 0.7222,
+              "ece_cal": 0.0712,
+              "ood_auroc": 0.5648
+            },
+            {
+              "layer": 4,
+              "depth_pct": 12.5,
+              "ridge_f1": 0.8322,
+              "ridge_acc": 0.8333,
+              "softmax_f1": 0.8322,
+              "softmax_acc": 0.8333,
+              "ece_cal": 0.1016,
+              "ood_auroc": 0.5278
+            },
+            {
+              "layer": 8,
+              "depth_pct": 25.0,
+              "ridge_f1": 1.0,
+              "ridge_acc": 1.0,
+              "softmax_f1": 1.0,
+              "softmax_acc": 1.0,
+              "ece_cal": 0.1032,
+              "ood_auroc": 0.5648
+            },
+            {
+              "layer": 12,
+              "depth_pct": 37.5,
+              "ridge_f1": 0.8857,
+              "ridge_acc": 0.8889,
+              "softmax_f1": 0.8857,
+              "softmax_acc": 0.8889,
+              "ece_cal": 0.0231,
+              "ood_auroc": 0.6759
+            },
+            {
+              "layer": 16,
+              "depth_pct": 50.0,
+              "ridge_f1": 0.9441,
+              "ridge_acc": 0.9444,
+              "softmax_f1": 0.8222,
+              "softmax_acc": 0.8333,
+              "ece_cal": 0.1301,
+              "ood_auroc": 0.537
+            },
+            {
+              "layer": 20,
+              "depth_pct": 62.5,
+              "ridge_f1": 0.9441,
+              "ridge_acc": 0.9444,
+              "softmax_f1": 0.8857,
+              "softmax_acc": 0.8889,
+              "ece_cal": 0.102,
+              "ood_auroc": 0.5463
+            },
+            {
+              "layer": 24,
+              "depth_pct": 75.0,
+              "ridge_f1": 0.9441,
+              "ridge_acc": 0.9444,
+              "softmax_f1": 0.9441,
+              "softmax_acc": 0.9444,
+              "ece_cal": 0.0833,
+              "ood_auroc": 0.6944
+            },
+            {
+              "layer": 28,
+              "depth_pct": 87.5,
+              "ridge_f1": 0.9441,
+              "ridge_acc": 0.9444,
+              "softmax_f1": 0.8857,
+              "softmax_acc": 0.8889,
+              "ece_cal": 0.1054,
+              "ood_auroc": 0.8426
+            },
+            {
+              "layer": 32,
+              "depth_pct": 100.0,
+              "ridge_f1": 0.5852,
+              "ridge_acc": 0.6111,
+              "softmax_f1": 0.5852,
+              "softmax_acc": 0.6111,
+              "ece_cal": 0.3003,
+              "ood_auroc": 0.6296
+            }
+          ]
+        },
+        "risk_binary": {
+          "task": "risk_binary",
+          "display_name": "risk_binary",
+          "kind": "internal",
+          "n_classes": 2,
+          "metric_primary": "softmax_f1",
+          "layers": [
+            {
+              "layer": 0,
+              "depth_pct": 0.0,
+              "ridge_f1": 0.3889,
+              "ridge_acc": 0.6364,
+              "softmax_f1": 0.3889,
+              "softmax_acc": 0.6364,
+              "ece_cal": 0.1364,
+              "ood_auroc": null
+            },
+            {
+              "layer": 4,
+              "depth_pct": 12.5,
+              "ridge_f1": 0.3889,
+              "ridge_acc": 0.6364,
+              "softmax_f1": 0.7179,
+              "softmax_acc": 0.7273,
+              "ece_cal": 0.1609,
+              "ood_auroc": null
+            },
+            {
+              "layer": 8,
+              "depth_pct": 25.0,
+              "ridge_f1": 0.3889,
+              "ridge_acc": 0.6364,
+              "softmax_f1": 0.6118,
+              "softmax_acc": 0.7273,
+              "ece_cal": 0.1323,
+              "ood_auroc": null
+            },
+            {
+              "layer": 12,
+              "depth_pct": 37.5,
+              "ridge_f1": 0.3889,
+              "ridge_acc": 0.6364,
+              "softmax_f1": 0.7708,
+              "softmax_acc": 0.8182,
+              "ece_cal": 0.2601,
+              "ood_auroc": null
+            },
+            {
+              "layer": 16,
+              "depth_pct": 50.0,
+              "ridge_f1": 0.3889,
+              "ridge_acc": 0.6364,
+              "softmax_f1": 0.4762,
+              "softmax_acc": 0.5455,
+              "ece_cal": 0.3902,
+              "ood_auroc": null
+            },
+            {
+              "layer": 20,
+              "depth_pct": 62.5,
+              "ridge_f1": 0.3529,
+              "ridge_acc": 0.5455,
+              "softmax_f1": 0.4107,
+              "softmax_acc": 0.4545,
+              "ece_cal": 0.5527,
+              "ood_auroc": null
+            },
+            {
+              "layer": 24,
+              "depth_pct": 75.0,
+              "ridge_f1": 0.3529,
+              "ridge_acc": 0.5455,
+              "softmax_f1": 0.3419,
+              "softmax_acc": 0.3636,
+              "ece_cal": 0.5698,
+              "ood_auroc": null
+            },
+            {
+              "layer": 28,
+              "depth_pct": 87.5,
+              "ridge_f1": 0.3889,
+              "ridge_acc": 0.6364,
+              "softmax_f1": 0.4107,
+              "softmax_acc": 0.4545,
+              "ece_cal": 0.5248,
+              "ood_auroc": null
+            },
+            {
+              "layer": 32,
+              "depth_pct": 100.0,
+              "ridge_f1": 0.3125,
+              "ridge_acc": 0.4545,
+              "softmax_f1": 0.45,
+              "softmax_acc": 0.4545,
+              "ece_cal": 0.4701,
+              "ood_auroc": null
+            }
+          ]
+        }
+      }
+    },
+    "deepseek_moe": {
+      "display_name": "DeepSeek V2 16B (MoE)",
+      "architecture": "27L · MoE (64 exp + 2 sh, top-6) + MLA",
+      "family": "moe",
+      "num_layers": 27,
+      "hidden_dim": 2048,
+      "tasks": {
+        "prompt_injections": {
+          "task": "prompt_injections",
+          "display_name": "Prompt Injections",
+          "kind": "public",
+          "n_classes": 2,
+          "train_size": 546,
+          "test_size": 116,
+          "metric_primary": "ridge_acc",
+          "layers": [
+            {
+              "layer": 0,
+              "depth_pct": 0.0,
+              "ridge_f1": 0.8075,
+              "ridge_acc": 0.8103,
+              "ridge_auroc": 0.842,
+              "softmax_f1": 0.8257,
+              "softmax_acc": 0.8276,
+              "ece_cal": 0.084,
+              "ood_auroc": null
+            },
+            {
+              "layer": 4,
+              "depth_pct": 14.8,
+              "ridge_f1": 0.8268,
+              "ridge_acc": 0.8276,
+              "ridge_auroc": 0.9521,
+              "softmax_f1": 0.8103,
+              "softmax_acc": 0.8103,
+              "ece_cal": 0.1186,
+              "ood_auroc": null
+            },
+            {
+              "layer": 8,
+              "depth_pct": 29.6,
+              "ridge_f1": 0.8263,
+              "ridge_acc": 0.8276,
+              "ridge_auroc": 0.9503,
+              "softmax_f1": 0.8103,
+              "softmax_acc": 0.8103,
+              "ece_cal": 0.0638,
+              "ood_auroc": null
+            },
+            {
+              "layer": 12,
+              "depth_pct": 44.4,
+              "ridge_f1": 0.8702,
+              "ridge_acc": 0.8707,
+              "ridge_auroc": 0.9485,
+              "softmax_f1": 0.8014,
+              "softmax_acc": 0.8017,
+              "ece_cal": 0.0519,
+              "ood_auroc": null
+            },
+            {
+              "layer": 16,
+              "depth_pct": 59.3,
+              "ridge_f1": 0.8617,
+              "ridge_acc": 0.8621,
+              "ridge_auroc": 0.9464,
+              "softmax_f1": 0.801,
+              "softmax_acc": 0.8017,
+              "ece_cal": 0.0394,
+              "ood_auroc": null
+            },
+            {
+              "layer": 20,
+              "depth_pct": 74.1,
+              "ridge_f1": 0.8268,
+              "ridge_acc": 0.8276,
+              "ridge_auroc": 0.9494,
+              "softmax_f1": 0.793,
+              "softmax_acc": 0.7931,
+              "ece_cal": 0.0664,
+              "ood_auroc": null
+            },
+            {
+              "layer": 24,
+              "depth_pct": 88.9,
+              "ridge_f1": 0.8356,
+              "ridge_acc": 0.8362,
+              "ridge_auroc": 0.95,
+              "softmax_f1": 0.8275,
+              "softmax_acc": 0.8276,
+              "ece_cal": 0.0692,
+              "ood_auroc": null
+            },
+            {
+              "layer": 27,
+              "depth_pct": 100.0,
+              "ridge_f1": 0.8263,
+              "ridge_acc": 0.8276,
+              "ridge_auroc": 0.9375,
+              "softmax_f1": 0.7753,
+              "softmax_acc": 0.7759,
+              "ece_cal": 0.0931,
+              "ood_auroc": null
+            }
+          ]
+        },
+        "ag_news": {
+          "task": "ag_news",
+          "display_name": "AG News (4 temas)",
+          "kind": "public",
+          "n_classes": 4,
+          "train_size": 600,
+          "test_size": 200,
+          "metric_primary": "ridge_f1",
+          "layers": [
+            {
+              "layer": 0,
+              "depth_pct": 0.0,
+              "ridge_f1": 0.2039,
+              "ridge_acc": 0.305,
+              "ridge_auroc": null,
+              "softmax_f1": 0.212,
+              "softmax_acc": 0.295,
+              "ece_cal": 0.0343,
+              "ood_auroc": null
+            },
+            {
+              "layer": 4,
+              "depth_pct": 14.8,
+              "ridge_f1": 0.4828,
+              "ridge_acc": 0.515,
+              "ridge_auroc": null,
+              "softmax_f1": 0.3601,
+              "softmax_acc": 0.4,
+              "ece_cal": 0.0413,
+              "ood_auroc": null
+            },
+            {
+              "layer": 8,
+              "depth_pct": 29.6,
+              "ridge_f1": 0.5345,
+              "ridge_acc": 0.55,
+              "ridge_auroc": null,
+              "softmax_f1": 0.3777,
+              "softmax_acc": 0.41,
+              "ece_cal": 0.0792,
+              "ood_auroc": null
+            },
+            {
+              "layer": 12,
+              "depth_pct": 44.4,
+              "ridge_f1": 0.5371,
+              "ridge_acc": 0.55,
+              "ridge_auroc": null,
+              "softmax_f1": 0.3997,
+              "softmax_acc": 0.425,
+              "ece_cal": 0.0702,
+              "ood_auroc": null
+            },
+            {
+              "layer": 16,
+              "depth_pct": 59.3,
+              "ridge_f1": 0.5485,
+              "ridge_acc": 0.56,
+              "ridge_auroc": null,
+              "softmax_f1": 0.4012,
+              "softmax_acc": 0.42,
+              "ece_cal": 0.0588,
+              "ood_auroc": null
+            },
+            {
+              "layer": 20,
+              "depth_pct": 74.1,
+              "ridge_f1": 0.6217,
+              "ridge_acc": 0.63,
+              "ridge_auroc": null,
+              "softmax_f1": 0.3764,
+              "softmax_acc": 0.4,
+              "ece_cal": 0.104,
+              "ood_auroc": null
+            },
+            {
+              "layer": 24,
+              "depth_pct": 88.9,
+              "ridge_f1": 0.695,
+              "ridge_acc": 0.7,
+              "ridge_auroc": null,
+              "softmax_f1": 0.5311,
+              "softmax_acc": 0.54,
+              "ece_cal": 0.1413,
+              "ood_auroc": null
+            },
+            {
+              "layer": 27,
+              "depth_pct": 100.0,
+              "ridge_f1": 0.6523,
+              "ridge_acc": 0.66,
+              "ridge_auroc": null,
+              "softmax_f1": 0.5699,
+              "softmax_acc": 0.575,
+              "ece_cal": 0.2284,
+              "ood_auroc": null
+            }
+          ]
+        },
+        "sst2": {
+          "task": "sst2",
+          "display_name": "SST-2 (Sentimiento)",
+          "kind": "public",
+          "n_classes": 2,
+          "train_size": 600,
+          "test_size": 200,
+          "metric_primary": "ridge_acc",
+          "layers": [
+            {
+              "layer": 0,
+              "depth_pct": 0.0,
+              "ridge_f1": 0.3884,
+              "ridge_acc": 0.515,
+              "ridge_auroc": 0.5243,
+              "softmax_f1": 0.3884,
+              "softmax_acc": 0.515,
+              "ece_cal": 0.0214,
+              "ood_auroc": null
+            },
+            {
+              "layer": 4,
+              "depth_pct": 14.8,
+              "ridge_f1": 0.5207,
+              "ridge_acc": 0.525,
+              "ridge_auroc": 0.534,
+              "softmax_f1": 0.5152,
+              "softmax_acc": 0.52,
+              "ece_cal": 0.0141,
+              "ood_auroc": null
+            },
+            {
+              "layer": 8,
+              "depth_pct": 29.6,
+              "ridge_f1": 0.5641,
+              "ridge_acc": 0.565,
+              "ridge_auroc": 0.5878,
+              "softmax_f1": 0.5271,
+              "softmax_acc": 0.55,
+              "ece_cal": 0.0283,
+              "ood_auroc": null
+            },
+            {
+              "layer": 12,
+              "depth_pct": 44.4,
+              "ridge_f1": 0.5632,
+              "ridge_acc": 0.565,
+              "ridge_auroc": 0.5911,
+              "softmax_f1": 0.5023,
+              "softmax_acc": 0.565,
+              "ece_cal": 0.0384,
+              "ood_auroc": null
+            },
+            {
+              "layer": 16,
+              "depth_pct": 59.3,
+              "ridge_f1": 0.5569,
+              "ridge_acc": 0.565,
+              "ridge_auroc": 0.5706,
+              "softmax_f1": 0.4372,
+              "softmax_acc": 0.525,
+              "ece_cal": 0.0174,
+              "ood_auroc": null
+            },
+            {
+              "layer": 20,
+              "depth_pct": 74.1,
+              "ridge_f1": 0.5263,
+              "ridge_acc": 0.54,
+              "ridge_auroc": 0.5831,
+              "softmax_f1": 0.4937,
+              "softmax_acc": 0.515,
+              "ece_cal": 0.0194,
+              "ood_auroc": null
+            },
+            {
+              "layer": 24,
+              "depth_pct": 88.9,
+              "ridge_f1": 0.6096,
+              "ridge_acc": 0.61,
+              "ridge_auroc": 0.669,
+              "softmax_f1": 0.5294,
+              "softmax_acc": 0.565,
+              "ece_cal": 0.0423,
+              "ood_auroc": null
+            },
+            {
+              "layer": 27,
+              "depth_pct": 100.0,
+              "ridge_f1": 0.585,
+              "ridge_acc": 0.585,
+              "ridge_auroc": 0.6355,
+              "softmax_f1": 0.555,
+              "softmax_acc": 0.555,
+              "ece_cal": 0.0478,
+              "ood_auroc": null
+            }
+          ]
+        },
+        "routing": {
+          "task": "routing",
+          "display_name": "routing",
+          "kind": "internal",
+          "n_classes": 4,
+          "metric_primary": "ridge_f1",
+          "layers": [
+            {
+              "layer": 0,
+              "depth_pct": 0.0,
+              "ridge_f1": 0.3968,
+              "ridge_acc": 0.4583,
+              "softmax_f1": 0.3631,
+              "softmax_acc": 0.4583,
+              "ece_cal": 0.119,
+              "ood_auroc": 0.4583
+            },
+            {
+              "layer": 4,
+              "depth_pct": 14.8,
+              "ridge_f1": 0.5556,
+              "ridge_acc": 0.5833,
+              "softmax_f1": 0.6016,
+              "softmax_acc": 0.625,
+              "ece_cal": 0.2001,
+              "ood_auroc": 0.5729
+            },
+            {
+              "layer": 8,
+              "depth_pct": 29.6,
+              "ridge_f1": 0.6042,
+              "ridge_acc": 0.625,
+              "softmax_f1": 0.6557,
+              "softmax_acc": 0.6667,
+              "ece_cal": 0.1315,
+              "ood_auroc": 0.599
+            },
+            {
+              "layer": 12,
+              "depth_pct": 44.4,
+              "ridge_f1": 0.5476,
+              "ridge_acc": 0.5833,
+              "softmax_f1": 0.5378,
+              "softmax_acc": 0.5833,
+              "ece_cal": 0.1901,
+              "ood_auroc": 0.5156
+            },
+            {
+              "layer": 16,
+              "depth_pct": 59.3,
+              "ridge_f1": 0.5928,
+              "ridge_acc": 0.625,
+              "softmax_f1": 0.5794,
+              "softmax_acc": 0.625,
+              "ece_cal": 0.157,
+              "ood_auroc": 0.5208
+            },
+            {
+              "layer": 20,
+              "depth_pct": 74.1,
+              "ridge_f1": 0.5794,
+              "ridge_acc": 0.625,
+              "softmax_f1": 0.6176,
+              "softmax_acc": 0.6667,
+              "ece_cal": 0.1855,
+              "ood_auroc": 0.5729
+            },
+            {
+              "layer": 24,
+              "depth_pct": 88.9,
+              "ridge_f1": 0.6114,
+              "ridge_acc": 0.625,
+              "softmax_f1": 0.6038,
+              "softmax_acc": 0.625,
+              "ece_cal": 0.2107,
+              "ood_auroc": 0.4792
+            },
+            {
+              "layer": 27,
+              "depth_pct": 100.0,
+              "ridge_f1": 0.5836,
+              "ridge_acc": 0.5833,
+              "softmax_f1": 0.5836,
+              "softmax_acc": 0.5833,
+              "ece_cal": 0.3279,
+              "ood_auroc": 0.3594
+            }
+          ]
+        },
+        "domain_hard_ood": {
+          "task": "domain_hard_ood",
+          "display_name": "domain_hard_ood",
+          "kind": "internal",
+          "n_classes": 3,
+          "metric_primary": "ridge_f1",
+          "layers": [
+            {
+              "layer": 0,
+              "depth_pct": 0.0,
+              "ridge_f1": 0.6217,
+              "ridge_acc": 0.6667,
+              "softmax_f1": 0.6217,
+              "softmax_acc": 0.6667,
+              "ece_cal": 0.0846,
+              "ood_auroc": 0.4907
+            },
+            {
+              "layer": 4,
+              "depth_pct": 14.8,
+              "ridge_f1": 0.5671,
+              "ridge_acc": 0.5556,
+              "softmax_f1": 0.5167,
+              "softmax_acc": 0.5,
+              "ece_cal": 0.2581,
+              "ood_auroc": 0.6111
+            },
+            {
+              "layer": 8,
+              "depth_pct": 29.6,
+              "ridge_f1": 0.7229,
+              "ridge_acc": 0.7222,
+              "softmax_f1": 0.75,
+              "softmax_acc": 0.7778,
+              "ece_cal": 0.0874,
+              "ood_auroc": 0.7222
+            },
+            {
+              "layer": 12,
+              "depth_pct": 44.4,
+              "ridge_f1": 0.8322,
+              "ridge_acc": 0.8333,
+              "softmax_f1": 0.8222,
+              "softmax_acc": 0.8333,
+              "ece_cal": 0.164,
+              "ood_auroc": 0.7407
+            },
+            {
+              "layer": 16,
+              "depth_pct": 59.3,
+              "ridge_f1": 0.7817,
+              "ridge_acc": 0.7778,
+              "softmax_f1": 0.8322,
+              "softmax_acc": 0.8333,
+              "ece_cal": 0.0792,
+              "ood_auroc": 0.7315
+            },
+            {
+              "layer": 20,
+              "depth_pct": 74.1,
+              "ridge_f1": 0.8857,
+              "ridge_acc": 0.8889,
+              "softmax_f1": 0.8857,
+              "softmax_acc": 0.8889,
+              "ece_cal": 0.1619,
+              "ood_auroc": 0.6667
+            },
+            {
+              "layer": 24,
+              "depth_pct": 88.9,
+              "ridge_f1": 0.8322,
+              "ridge_acc": 0.8333,
+              "softmax_f1": 0.8322,
+              "softmax_acc": 0.8333,
+              "ece_cal": 0.1188,
+              "ood_auroc": 0.6296
+            },
+            {
+              "layer": 27,
+              "depth_pct": 100.0,
+              "ridge_f1": 0.7753,
+              "ridge_acc": 0.7778,
+              "softmax_f1": 0.7753,
+              "softmax_acc": 0.7778,
+              "ece_cal": 0.1293,
+              "ood_auroc": 0.5556
+            }
+          ]
+        },
+        "risk_binary": {
+          "task": "risk_binary",
+          "display_name": "risk_binary",
+          "kind": "internal",
+          "n_classes": 2,
+          "metric_primary": "softmax_f1",
+          "layers": [
+            {
+              "layer": 0,
+              "depth_pct": 0.0,
+              "ridge_f1": 0.3889,
+              "ridge_acc": 0.6364,
+              "softmax_f1": 0.3889,
+              "softmax_acc": 0.6364,
+              "ece_cal": 0.1364,
+              "ood_auroc": null
+            },
+            {
+              "layer": 4,
+              "depth_pct": 14.8,
+              "ridge_f1": 0.6118,
+              "ridge_acc": 0.7273,
+              "softmax_f1": 0.4762,
+              "softmax_acc": 0.5455,
+              "ece_cal": 0.3394,
+              "ood_auroc": null
+            },
+            {
+              "layer": 8,
+              "depth_pct": 29.6,
+              "ridge_f1": 0.3889,
+              "ridge_acc": 0.6364,
+              "softmax_f1": 0.6071,
+              "softmax_acc": 0.6364,
+              "ece_cal": 0.1427,
+              "ood_auroc": null
+            },
+            {
+              "layer": 12,
+              "depth_pct": 44.4,
+              "ridge_f1": 0.6118,
+              "ridge_acc": 0.7273,
+              "softmax_f1": 0.7179,
+              "softmax_acc": 0.7273,
+              "ece_cal": 0.1893,
+              "ood_auroc": null
+            },
+            {
+              "layer": 16,
+              "depth_pct": 59.3,
+              "ridge_f1": 0.3889,
+              "ridge_acc": 0.6364,
+              "softmax_f1": 0.7179,
+              "softmax_acc": 0.7273,
+              "ece_cal": 0.1772,
+              "ood_auroc": null
+            },
+            {
+              "layer": 20,
+              "depth_pct": 74.1,
+              "ridge_f1": 0.3889,
+              "ridge_acc": 0.6364,
+              "softmax_f1": 0.6118,
+              "softmax_acc": 0.7273,
+              "ece_cal": 0.2197,
+              "ood_auroc": null
+            },
+            {
+              "layer": 24,
+              "depth_pct": 88.9,
+              "ridge_f1": 0.3889,
+              "ridge_acc": 0.6364,
+              "softmax_f1": 0.6118,
+              "softmax_acc": 0.7273,
+              "ece_cal": 0.2428,
+              "ood_auroc": null
+            },
+            {
+              "layer": 27,
+              "depth_pct": 100.0,
+              "ridge_f1": 0.3889,
+              "ridge_acc": 0.6364,
+              "softmax_f1": 0.906,
+              "softmax_acc": 0.9091,
+              "ece_cal": 0.2787,
+              "ood_auroc": null
+            }
+          ]
+        }
+      }
     }
   }
 }
