@@ -16,7 +16,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from extractor import SWEEP_LAYERS
+from extractors.qwen35 import SWEEP_LAYERS
 from heads import SoftmaxLinearHead, fit_temperature, l2_normalize, softmax
 
 

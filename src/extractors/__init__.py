@@ -1,0 +1,1 @@
+﻿"""Extractores por arquitectura GGUF."""

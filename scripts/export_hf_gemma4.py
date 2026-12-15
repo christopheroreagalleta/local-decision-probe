@@ -22,7 +22,7 @@ from safetensors.numpy import save_file
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from extractor_gemma4 import SWEEP_LAYERS_GEMMA4
+from extractors.gemma4 import SWEEP_LAYERS_GEMMA4
 from heads import DualRidgeHead, SoftmaxLinearHead, fit_temperature, softmax
 from metrics import accuracy, auroc_ood, expected_calibration_error, macro_f1
 

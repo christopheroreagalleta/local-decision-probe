@@ -26,12 +26,13 @@ from safetensors.numpy import save_file
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from extractor import SWEEP_LAYERS
+from extractors.qwen35 import SWEEP_LAYERS
 from heads import DualRidgeHead, NearestCentroidHead, SoftmaxLinearHead, fit_temperature, l2_normalize, softmax
 from metrics import accuracy, auroc_ood, brier_score, expected_calibration_error, macro_f1
 
 DATA_DIR = ROOT / "data"
-RESULTS_DIR = ROOT / "results"
+INTERNAL_DIR = DATA_DIR / "internal"
+RESULTS_DIR = ROOT / "results" / "qwen35"
 EXPORT_DIR = ROOT / "hf_export"
 REPO_NAME = "qwen35-9b-decision-heads-l20"
 
@@ -64,7 +65,7 @@ def build_export() -> dict:
 
     offset = 0
     for task_name, fname, classes in specs:
-        rows = load_jsonl(DATA_DIR / fname)
+        rows = load_jsonl(INTERNAL_DIR / fname)
         n_rows = len(rows)
         n_classes = len(classes)
         cls2id = {c: i for i, c in enumerate(classes)}

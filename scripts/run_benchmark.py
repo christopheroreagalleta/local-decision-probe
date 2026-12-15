@@ -35,6 +35,8 @@ from heads import DualRidgeHead, SoftmaxLinearHead, fit_temperature, softmax
 from metrics import accuracy, auroc_ood, expected_calibration_error, macro_f1
 
 DATA_DIR = ROOT / "data"
+INTERNAL_DIR = DATA_DIR / "internal"
+CONFIGS_DIR = ROOT / "configs"
 COMP_DIR = ROOT / "results" / "comparison"
 COMP_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -280,15 +282,15 @@ def write_leaderboard(summary: dict, task_order: list[tuple[str, str]], out_path
         "",
         "## Cómo agregar un benchmark público nuevo",
         "",
-        "1. Agrégalo en `benchmarks.yaml` con `enabled: true`.",
+        "1. Agrégalo en `configs/benchmarks.yaml` con `enabled: true`.",
         "2. Descárgalo (sin `pyarrow`): `uv run python data/fetch_benchmark.py --benchmark <id>`.",
-        "3. Corre: `uv run python experiments/run_benchmark.py --tasks <id>` (reutiliza cachés previos).",
+        "3. Corre: `uv run python scripts/run_benchmark.py --tasks <id>` (reutiliza cachés previos).",
         "",
         "## Cómo agregar un modelo nuevo (ej. `llama3_8b` o `deepseek_moe`)",
         "",
-        "1. Implementa `src/extractor_<modelo>.py` con `extract_<modelo>_sweep_states(...)`.",
-        "2. Activa `enabled: true` en `models.yaml`.",
-        "3. Corre: `uv run python experiments/run_benchmark.py --models <modelo>`.",
+        "1. Implementa `src/extractors/<modelo>.py` con `extract_<modelo>_sweep_states(...)`.",
+        "2. Activa `enabled: true` en `configs/models.yaml`.",
+        "3. Corre: `uv run python scripts/run_benchmark.py --models <modelo>`.",
         "",
     ])
     out_path.write_text("\n".join(lines), encoding="utf-8")
@@ -301,8 +303,8 @@ def main() -> None:
     parser.add_argument("--report-only", action="store_true", help="Solo evalúa cachés .npz existentes sin usar GPU")
     args = parser.parse_args()
 
-    model_reg = yaml.safe_load((ROOT / "models.yaml").read_text(encoding="utf-8"))["models"]
-    bench_reg = yaml.safe_load((ROOT / "benchmarks.yaml").read_text(encoding="utf-8"))["benchmarks"]
+    model_reg = yaml.safe_load((CONFIGS_DIR / "models.yaml").read_text(encoding="utf-8"))["models"]
+    bench_reg = yaml.safe_load((CONFIGS_DIR / "benchmarks.yaml").read_text(encoding="utf-8"))["benchmarks"]
 
     selected_models = (
         [m.strip() for m in args.models.split(",") if m.strip()]
@@ -321,7 +323,7 @@ def main() -> None:
     core_texts = []
     core_offsets = {}
     for tname, fname, _ in CORE_SPECS:
-        rows = load_jsonl(DATA_DIR / fname)
+        rows = load_jsonl(INTERNAL_DIR / fname)
         core_offsets[tname] = len(core_texts)
         core_rows.append((tname, rows))
         core_texts.extend([r["text"] for r in rows])

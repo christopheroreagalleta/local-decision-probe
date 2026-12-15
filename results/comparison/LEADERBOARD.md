@@ -23,12 +23,12 @@ Comparación unificada con los **mismos datasets, splits (`seed=42`), cabezas y 
 
 ## Cómo agregar un benchmark público nuevo
 
-1. Agrégalo en `benchmarks.yaml` con `enabled: true`.
+1. Agrégalo en `configs/benchmarks.yaml` con `enabled: true`.
 2. Descárgalo (sin `pyarrow`): `uv run python data/fetch_benchmark.py --benchmark <id>`.
-3. Corre: `uv run python experiments/run_benchmark.py --tasks <id>` (reutiliza cachés previos).
+3. Corre: `uv run python scripts/run_benchmark.py --tasks <id>` (reutiliza cachés previos).
 
 ## Cómo agregar un modelo nuevo (ej. `llama3_8b` o `deepseek_moe`)
 
-1. Implementa `src/extractor_<modelo>.py` con `extract_<modelo>_sweep_states(...)`.
-2. Activa `enabled: true` en `models.yaml`.
-3. Corre: `uv run python experiments/run_benchmark.py --models <modelo>`.
+1. Implementa `src/extractors/<modelo>.py` con `extract_<modelo>_sweep_states(...)`.
+2. Activa `enabled: true` en `configs/models.yaml`.
+3. Corre: `uv run python scripts/run_benchmark.py --models <modelo>`.

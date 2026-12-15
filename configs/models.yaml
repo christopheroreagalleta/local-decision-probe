@@ -8,15 +8,15 @@ models:
     family: "ssm_hybrid"
     ollama_repo: "qwen3.5"
     ollama_tag: "9b"
-    extractor: "extractor:extract_sweep_states"
+    extractor: "extractors.qwen35:extract_sweep_states"
     num_layers: 32
     hidden_dim: 4096
     sweep_layers: [0, 4, 8, 12, 16, 20, 24, 28, 32]
     chunk_size: 160
-    results_dir: "results"
+    results_dir: "results/qwen35"
     cache_files:
-      prompt_injections: "results/prompt_injections_states.npz"
-      core_3: "results/all_states_sweep.npz"
+      prompt_injections: "results/qwen35/prompt_injections_states.npz"
+      core_3: "results/qwen35/all_states_sweep.npz"
     enabled: true
 
   gemma4_e4b:
@@ -25,7 +25,7 @@ models:
     family: "hybrid_attention_ple"
     ollama_repo: "gemma4"
     ollama_tag: "e4b"
-    extractor: "extractor_gemma4:extract_gemma4_sweep_states"
+    extractor: "extractors.gemma4:extract_gemma4_sweep_states"
     num_layers: 42
     hidden_dim: 2560
     sweep_layers: [0, 6, 12, 18, 24, 30, 36, 42]
@@ -43,7 +43,7 @@ models:
     family: "dense_transformer"
     ollama_repo: "llama3"
     ollama_tag: "8b"
-    extractor: "extractor_llama3:extract_llama3_sweep_states"
+    extractor: "extractors.llama3:extract_llama3_sweep_states"
     num_layers: 32
     hidden_dim: 4096
     sweep_layers: [0, 4, 8, 12, 16, 20, 24, 28, 32]
@@ -60,7 +60,7 @@ models:
     family: "moe"
     ollama_repo: "deepseek-r1"
     ollama_tag: "8b"
-    extractor: "extractor_deepseek:extract_deepseek_sweep_states"
+    extractor: "extractors.deepseek:extract_deepseek_sweep_states"
     num_layers: 32
     hidden_dim: 4096
     sweep_layers: [0, 4, 8, 12, 16, 20, 24, 28, 32]

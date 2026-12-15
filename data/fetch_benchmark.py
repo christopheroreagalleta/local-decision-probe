@@ -135,7 +135,7 @@ def main() -> None:
     parser.add_argument("--all", action="store_true", help="Descarga todos los enabled: true")
     args = parser.parse_args()
 
-    reg = yaml.safe_load((ROOT / "benchmarks.yaml").read_text(encoding="utf-8"))["benchmarks"]
+    reg = yaml.safe_load((ROOT / "configs" / "benchmarks.yaml").read_text(encoding="utf-8"))["benchmarks"]
     if args.benchmark:
         fetch_one(args.benchmark, reg[args.benchmark])
     elif args.all:
