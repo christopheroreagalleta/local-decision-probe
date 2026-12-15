@@ -19,3 +19,9 @@ Los resultados se guardan en `results/`:
 - `results/REPORT.md` — tablas por tarea y capa (`Macro-F1`, `Margin`, `ECE raw → cal`, `Brier`, `OOD AUROC`).
 - `results/layer_sweep_dashboard.png` — gráfica comparativa `L0..L32`.
 - `results/layer_sweep_results.json` — métricas exactas y matrices de confusión.
+
+---
+
+## Repo de origen (disección de las 32 capas)
+
+- **[`qwen35-gguf-layer-flow`](https://github.com/christopherorea/qwen35-gguf-layer-flow)** — auditoría multivariante capa por capa de `Qwen 3.5 9B (.gguf)` de donde nació la hipótesis de truncar el modelo para clasificar/enrutar. Incluye el visualizador horizontal interactivo (`explorador_interactivo_gguf.html`), la presentación para público no técnico (`presentacion_ia_por_dentro.html`) y el reporte completo.
