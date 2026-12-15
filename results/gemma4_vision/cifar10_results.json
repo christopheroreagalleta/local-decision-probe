@@ -1,0 +1,73 @@
+{
+  "dataset": "uoft-cs/cifar10 (real photos, 10 classes, chance=10%)",
+  "model": "Gemma 4 E4B Vision ONLY (gemma4v, BF16/F32, 16L -> proj 2560-D, NO text LLM)",
+  "split": "500 train (50/class) / 200 test (20/class)",
+  "classes": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "layers": {
+    "L0": {
+      "softmax_acc": 0.19,
+      "ridge_acc": 0.225,
+      "mean_l2_norm": 38.193
+    },
+    "L2": {
+      "softmax_acc": 0.24,
+      "ridge_acc": 0.33,
+      "mean_l2_norm": 75.474
+    },
+    "L4": {
+      "softmax_acc": 0.25,
+      "ridge_acc": 0.345,
+      "mean_l2_norm": 152.165
+    },
+    "L6": {
+      "softmax_acc": 0.28,
+      "ridge_acc": 0.315,
+      "mean_l2_norm": 457.109
+    },
+    "L8": {
+      "softmax_acc": 0.295,
+      "ridge_acc": 0.305,
+      "mean_l2_norm": 581.586
+    },
+    "L10": {
+      "softmax_acc": 0.325,
+      "ridge_acc": 0.35,
+      "mean_l2_norm": 646.401
+    },
+    "L12": {
+      "softmax_acc": 0.345,
+      "ridge_acc": 0.36,
+      "mean_l2_norm": 808.718
+    },
+    "L14": {
+      "softmax_acc": 0.31,
+      "ridge_acc": 0.37,
+      "mean_l2_norm": 965.924
+    },
+    "L16": {
+      "softmax_acc": 0.32,
+      "ridge_acc": 0.365,
+      "mean_l2_norm": 1051.466
+    },
+    "proj": {
+      "softmax_acc": 0.32,
+      "ridge_acc": 0.36,
+      "mean_l2_norm": 38.624
+    }
+  },
+  "best_encoder_layer": "L14",
+  "best_encoder_ridge_acc": 0.37,
+  "final_l16_ridge_acc": 0.365,
+  "proj_ridge_acc": 0.36
+}
