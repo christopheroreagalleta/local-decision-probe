@@ -74,6 +74,8 @@ uv run python scripts/run_benchmark.py --models gemma4_e4b --tasks sst2
 ## Repositorio hermano y modelos publicados
 
 - **Radiografía capa por capa de Qwen 3.5:** [`christopherorea/qwen35-gguf-layer-flow`](https://github.com/christopherorea/qwen35-gguf-layer-flow) (`src/`, `docs/`, `datos/`).
-- **Cabezas `.safetensors` en Hugging Face:**
+- **Cabezas `.safetensors` en Hugging Face (4 familias completas):**
   - `Qwen 3.5 9B` (`L20`/`L16`): [`GalletaFeliz/qwen35-9b-decision-heads-l20`](https://huggingface.co/GalletaFeliz/qwen35-9b-decision-heads-l20)
   - `Gemma 4 E4B` (`L24`): [`GalletaFeliz/gemma4-e4b-decision-heads-l24`](https://huggingface.co/GalletaFeliz/gemma4-e4b-decision-heads-l24)
+  - `Llama 3.1 8B` (`6` tareas): [`GalletaFeliz/llama31-8b-decision-heads`](https://huggingface.co/GalletaFeliz/llama31-8b-decision-heads)
+  - `DeepSeek V2 16B MoE` (`6` tareas): [`GalletaFeliz/deepseek-v2-16b-moe-decision-heads`](https://huggingface.co/GalletaFeliz/deepseek-v2-16b-moe-decision-heads)
