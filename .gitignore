@@ -10,3 +10,4 @@ hf_export_gemma4/
 hf_export_*/
 data/aletheia/
 data/benchmarks/
+data/tv_cache/
