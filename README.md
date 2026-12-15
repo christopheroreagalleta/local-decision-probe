@@ -27,9 +27,14 @@ Todos los extractores y resultados están **separados por modelo** (`results/` p
 *\*Cómputo GPU puro en lote en RTX 5050 (`700 chars` máx.). `Ollama JSON` corrió zero-shot; las cabezas lineales `L20` se entrenaron con los `546` ejemplos oficiales de `train`.*
 
 ### 2. `Gemma 4 E4B` (`src/extractor_gemma4.py` · `results/gemma4/`)
-- Reporte completo: **[`results/gemma4/GEMMA4_REPORT.md`](results/gemma4/GEMMA4_REPORT.md)**
-- Benchmark: `uv run python experiments/benchmark_gemma4_vs_qwen.py` (`42` capas en `[0, 6, 12, 18, 24, 30, 36, 42]`, `~1.78 GB` VRAM pico en RTX 5050).
-- Cortar en **`L24/42`** ahorra **`42.9%`** de cómputo y gana **`+15.5 pts`** frente a `L42` (`95.7%` vs `80.2%`).
+- Reporte completo (4 tareas): **[`results/gemma4/GEMMA4_REPORT.md`](results/gemma4/GEMMA4_REPORT.md)**
+- `deepset/prompt-injections`: **`L24 = 95.7%`** (`AUROC 0.998`, `ECE 0.040`) vs **`80.2%`** en `L42` (`-15.5 pts`).
+- `routing`: **`L24 = 0.916 F1`** (`ECE 0.109`) vs `0.708` Softmax en `L42`.
+- `domain_hard_ood`: **`L24 = 1.000 F1`** (`ECE 0.036`, `OOD AUROC 0.870`) vs `0.730` Softmax en `L42`.
+- `risk_binary`: **`L18 = 1.000 F1`** (`ECE 0.078`, Softmax) vs `0.771` en `L42`.
+- Reproducir: `uv run python experiments/run_gemma4_layer_sweep.py` y `uv run python experiments/benchmark_gemma4_vs_qwen.py` (`~1.25–1.78 GB` VRAM pico en RTX 5050).
+
+![Gemma 4 — Barrido L0..L42 en 3 tareas internas](results/gemma4/gemma4_layer_sweep_dashboard.png)
 
 ## Tareas del benchmark (`data/`)
 Separación estricta `train / val (calibración) / test (ciego) / ood` generada por `data/build_datasets.py`:
