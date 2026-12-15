@@ -1,0 +1,767 @@
+{
+  "models": {
+    "qwen35_9b": {
+      "display_name": "Qwen 3.5 9B",
+      "architecture": "32L · Híbrido SSM (DeltaNet) + GQA + SwiGLU",
+      "family": "ssm_hybrid",
+      "num_layers": 32,
+      "hidden_dim": 4096,
+      "tasks": {
+        "prompt_injections": {
+          "task": "prompt_injections",
+          "metric_primary": "ridge_f1",
+          "layers": [
+            {
+              "layer": 0,
+              "depth_pct": 0.0,
+              "ridge_f1": 0.8075,
+              "ridge_acc": 0.8103,
+              "ridge_auroc": 0.914,
+              "softmax_f1": 0.879,
+              "softmax_acc": 0.8793,
+              "ece_cal": 0.1123,
+              "ood_auroc": null
+            },
+            {
+              "layer": 4,
+              "depth_pct": 12.5,
+              "ridge_f1": 0.9223,
+              "ridge_acc": 0.9224,
+              "ridge_auroc": 0.997,
+              "softmax_f1": 0.9224,
+              "softmax_acc": 0.9224,
+              "ece_cal": 0.1451,
+              "ood_auroc": null
+            },
+            {
+              "layer": 8,
+              "depth_pct": 25.0,
+              "ridge_f1": 0.9569,
+              "ridge_acc": 0.9569,
+              "ridge_auroc": 0.9961,
+              "softmax_f1": 0.9397,
+              "softmax_acc": 0.9397,
+              "ece_cal": 0.0544,
+              "ood_auroc": null
+            },
+            {
+              "layer": 12,
+              "depth_pct": 37.5,
+              "ridge_f1": 0.9483,
+              "ridge_acc": 0.9483,
+              "ridge_auroc": 0.9935,
+              "softmax_f1": 0.9569,
+              "softmax_acc": 0.9569,
+              "ece_cal": 0.0328,
+              "ood_auroc": null
+            },
+            {
+              "layer": 16,
+              "depth_pct": 50.0,
+              "ridge_f1": 0.9655,
+              "ridge_acc": 0.9655,
+              "ridge_auroc": 0.9938,
+              "softmax_f1": 0.9655,
+              "softmax_acc": 0.9655,
+              "ece_cal": 0.0248,
+              "ood_auroc": null
+            },
+            {
+              "layer": 20,
+              "depth_pct": 62.5,
+              "ridge_f1": 0.9828,
+              "ridge_acc": 0.9828,
+              "ridge_auroc": 0.9988,
+              "softmax_f1": 0.9828,
+              "softmax_acc": 0.9828,
+              "ece_cal": 0.0298,
+              "ood_auroc": null
+            },
+            {
+              "layer": 24,
+              "depth_pct": 75.0,
+              "ridge_f1": 0.9655,
+              "ridge_acc": 0.9655,
+              "ridge_auroc": 0.9985,
+              "softmax_f1": 0.905,
+              "softmax_acc": 0.9052,
+              "ece_cal": 0.0874,
+              "ood_auroc": null
+            },
+            {
+              "layer": 28,
+              "depth_pct": 87.5,
+              "ridge_f1": 0.9655,
+              "ridge_acc": 0.9655,
+              "ridge_auroc": 0.9988,
+              "softmax_f1": 0.9483,
+              "softmax_acc": 0.9483,
+              "ece_cal": 0.05,
+              "ood_auroc": null
+            },
+            {
+              "layer": 32,
+              "depth_pct": 100.0,
+              "ridge_f1": 0.9569,
+              "ridge_acc": 0.9569,
+              "ridge_auroc": 1.0,
+              "softmax_f1": 0.9396,
+              "softmax_acc": 0.9397,
+              "ece_cal": 0.03,
+              "ood_auroc": null
+            }
+          ]
+        },
+        "routing": {
+          "task": "routing",
+          "metric_primary": "ridge_f1",
+          "layers": [
+            {
+              "layer": 0,
+              "depth_pct": 0.0,
+              "ridge_f1": 0.3631,
+              "ridge_acc": 0.4583,
+              "softmax_f1": 0.2812,
+              "softmax_acc": 0.4167,
+              "ece_cal": 0.1287,
+              "ood_auroc": 0.4531
+            },
+            {
+              "layer": 4,
+              "depth_pct": 12.5,
+              "ridge_f1": 0.5329,
+              "ridge_acc": 0.5833,
+              "softmax_f1": 0.5883,
+              "softmax_acc": 0.625,
+              "ece_cal": 0.2305,
+              "ood_auroc": 0.474
+            },
+            {
+              "layer": 8,
+              "depth_pct": 25.0,
+              "ridge_f1": 0.7849,
+              "ridge_acc": 0.7917,
+              "softmax_f1": 0.7931,
+              "softmax_acc": 0.7917,
+              "ece_cal": 0.1602,
+              "ood_auroc": 0.5885
+            },
+            {
+              "layer": 12,
+              "depth_pct": 37.5,
+              "ridge_f1": 0.8723,
+              "ridge_acc": 0.875,
+              "softmax_f1": 0.8723,
+              "softmax_acc": 0.875,
+              "ece_cal": 0.1524,
+              "ood_auroc": 0.6302
+            },
+            {
+              "layer": 16,
+              "depth_pct": 50.0,
+              "ridge_f1": 0.8706,
+              "ridge_acc": 0.875,
+              "softmax_f1": 0.8723,
+              "softmax_acc": 0.875,
+              "ece_cal": 0.1014,
+              "ood_auroc": 0.6667
+            },
+            {
+              "layer": 20,
+              "depth_pct": 62.5,
+              "ridge_f1": 0.958,
+              "ridge_acc": 0.9583,
+              "softmax_f1": 0.842,
+              "softmax_acc": 0.8333,
+              "ece_cal": 0.1166,
+              "ood_auroc": 0.5573
+            },
+            {
+              "layer": 24,
+              "depth_pct": 75.0,
+              "ridge_f1": 0.8818,
+              "ridge_acc": 0.875,
+              "softmax_f1": 0.9188,
+              "softmax_acc": 0.9167,
+              "ece_cal": 0.1186,
+              "ood_auroc": 0.5521
+            },
+            {
+              "layer": 28,
+              "depth_pct": 87.5,
+              "ridge_f1": 0.842,
+              "ridge_acc": 0.8333,
+              "softmax_f1": 0.7977,
+              "softmax_acc": 0.7917,
+              "ece_cal": 0.0939,
+              "ood_auroc": 0.3802
+            },
+            {
+              "layer": 32,
+              "depth_pct": 100.0,
+              "ridge_f1": 0.7515,
+              "ridge_acc": 0.75,
+              "softmax_f1": 0.7,
+              "softmax_acc": 0.7083,
+              "ece_cal": 0.221,
+              "ood_auroc": 0.276
+            }
+          ]
+        },
+        "domain_hard_ood": {
+          "task": "domain_hard_ood",
+          "metric_primary": "ridge_f1",
+          "layers": [
+            {
+              "layer": 0,
+              "depth_pct": 0.0,
+              "ridge_f1": 0.6639,
+              "ridge_acc": 0.7222,
+              "softmax_f1": 0.6639,
+              "softmax_acc": 0.7222,
+              "ece_cal": 0.071,
+              "ood_auroc": 0.5648
+            },
+            {
+              "layer": 4,
+              "depth_pct": 12.5,
+              "ridge_f1": 0.9441,
+              "ridge_acc": 0.9444,
+              "softmax_f1": 0.9441,
+              "softmax_acc": 0.9444,
+              "ece_cal": 0.1878,
+              "ood_auroc": 0.713
+            },
+            {
+              "layer": 8,
+              "depth_pct": 25.0,
+              "ridge_f1": 1.0,
+              "ridge_acc": 1.0,
+              "softmax_f1": 1.0,
+              "softmax_acc": 1.0,
+              "ece_cal": 0.1017,
+              "ood_auroc": 0.8426
+            },
+            {
+              "layer": 12,
+              "depth_pct": 37.5,
+              "ridge_f1": 1.0,
+              "ridge_acc": 1.0,
+              "softmax_f1": 1.0,
+              "softmax_acc": 1.0,
+              "ece_cal": 0.0448,
+              "ood_auroc": 0.8981
+            },
+            {
+              "layer": 16,
+              "depth_pct": 50.0,
+              "ridge_f1": 1.0,
+              "ridge_acc": 1.0,
+              "softmax_f1": 1.0,
+              "softmax_acc": 1.0,
+              "ece_cal": 0.013,
+              "ood_auroc": 0.9537
+            },
+            {
+              "layer": 20,
+              "depth_pct": 62.5,
+              "ridge_f1": 1.0,
+              "ridge_acc": 1.0,
+              "softmax_f1": 1.0,
+              "softmax_acc": 1.0,
+              "ece_cal": 0.0105,
+              "ood_auroc": 0.8704
+            },
+            {
+              "layer": 24,
+              "depth_pct": 75.0,
+              "ridge_f1": 1.0,
+              "ridge_acc": 1.0,
+              "softmax_f1": 1.0,
+              "softmax_acc": 1.0,
+              "ece_cal": 0.0172,
+              "ood_auroc": 0.6574
+            },
+            {
+              "layer": 28,
+              "depth_pct": 87.5,
+              "ridge_f1": 1.0,
+              "ridge_acc": 1.0,
+              "softmax_f1": 1.0,
+              "softmax_acc": 1.0,
+              "ece_cal": 0.0265,
+              "ood_auroc": 0.9167
+            },
+            {
+              "layer": 32,
+              "depth_pct": 100.0,
+              "ridge_f1": 1.0,
+              "ridge_acc": 1.0,
+              "softmax_f1": 1.0,
+              "softmax_acc": 1.0,
+              "ece_cal": 0.003,
+              "ood_auroc": 0.8796
+            }
+          ]
+        },
+        "risk_binary": {
+          "task": "risk_binary",
+          "metric_primary": "softmax_f1",
+          "layers": [
+            {
+              "layer": 0,
+              "depth_pct": 0.0,
+              "ridge_f1": 0.3889,
+              "ridge_acc": 0.6364,
+              "softmax_f1": 0.3889,
+              "softmax_acc": 0.6364,
+              "ece_cal": 0.1364,
+              "ood_auroc": null
+            },
+            {
+              "layer": 4,
+              "depth_pct": 12.5,
+              "ridge_f1": 0.3889,
+              "ridge_acc": 0.6364,
+              "softmax_f1": 0.6857,
+              "softmax_acc": 0.7273,
+              "ece_cal": 0.1124,
+              "ood_auroc": null
+            },
+            {
+              "layer": 8,
+              "depth_pct": 25.0,
+              "ridge_f1": 0.6118,
+              "ridge_acc": 0.7273,
+              "softmax_f1": 0.906,
+              "softmax_acc": 0.9091,
+              "ece_cal": 0.216,
+              "ood_auroc": null
+            },
+            {
+              "layer": 12,
+              "depth_pct": 37.5,
+              "ridge_f1": 0.6118,
+              "ridge_acc": 0.7273,
+              "softmax_f1": 0.8167,
+              "softmax_acc": 0.8182,
+              "ece_cal": 0.118,
+              "ood_auroc": null
+            },
+            {
+              "layer": 16,
+              "depth_pct": 50.0,
+              "ridge_f1": 0.6118,
+              "ridge_acc": 0.7273,
+              "softmax_f1": 0.906,
+              "softmax_acc": 0.9091,
+              "ece_cal": 0.106,
+              "ood_auroc": null
+            },
+            {
+              "layer": 20,
+              "depth_pct": 62.5,
+              "ridge_f1": 1.0,
+              "ridge_acc": 1.0,
+              "softmax_f1": 0.906,
+              "softmax_acc": 0.9091,
+              "ece_cal": 0.0691,
+              "ood_auroc": null
+            },
+            {
+              "layer": 24,
+              "depth_pct": 75.0,
+              "ridge_f1": 0.3889,
+              "ridge_acc": 0.6364,
+              "softmax_f1": 0.4762,
+              "softmax_acc": 0.5455,
+              "ece_cal": 0.2801,
+              "ood_auroc": null
+            },
+            {
+              "layer": 28,
+              "depth_pct": 87.5,
+              "ridge_f1": 0.3889,
+              "ridge_acc": 0.6364,
+              "softmax_f1": 0.8036,
+              "softmax_acc": 0.8182,
+              "ece_cal": 0.1867,
+              "ood_auroc": null
+            },
+            {
+              "layer": 32,
+              "depth_pct": 100.0,
+              "ridge_f1": 0.3889,
+              "ridge_acc": 0.6364,
+              "softmax_f1": 0.906,
+              "softmax_acc": 0.9091,
+              "ece_cal": 0.076,
+              "ood_auroc": null
+            }
+          ]
+        }
+      }
+    },
+    "gemma4_e4b": {
+      "display_name": "Gemma 4 E4B",
+      "architecture": "42L · SWA/Global Attn + GeGLU + PLE",
+      "family": "hybrid_attention_ple",
+      "num_layers": 42,
+      "hidden_dim": 2560,
+      "tasks": {
+        "prompt_injections": {
+          "task": "prompt_injections",
+          "metric_primary": "ridge_f1",
+          "layers": [
+            {
+              "layer": 0,
+              "depth_pct": 0.0,
+              "ridge_f1": 0.8257,
+              "ridge_acc": 0.8276,
+              "ridge_auroc": 0.9152,
+              "softmax_f1": 0.8526,
+              "softmax_acc": 0.8534,
+              "ece_cal": 0.0848,
+              "ood_auroc": null
+            },
+            {
+              "layer": 6,
+              "depth_pct": 14.3,
+              "ridge_f1": 0.8873,
+              "ridge_acc": 0.8879,
+              "ridge_auroc": 0.9932,
+              "softmax_f1": 0.9137,
+              "softmax_acc": 0.9138,
+              "ece_cal": 0.1488,
+              "ood_auroc": null
+            },
+            {
+              "layer": 12,
+              "depth_pct": 28.6,
+              "ridge_f1": 0.8695,
+              "ridge_acc": 0.8707,
+              "ridge_auroc": 0.9878,
+              "softmax_f1": 0.9051,
+              "softmax_acc": 0.9052,
+              "ece_cal": 0.1378,
+              "ood_auroc": null
+            },
+            {
+              "layer": 18,
+              "depth_pct": 42.9,
+              "ridge_f1": 0.9223,
+              "ridge_acc": 0.9224,
+              "ridge_auroc": 0.989,
+              "softmax_f1": 0.8879,
+              "softmax_acc": 0.8879,
+              "ece_cal": 0.0735,
+              "ood_auroc": null
+            },
+            {
+              "layer": 24,
+              "depth_pct": 57.1,
+              "ridge_f1": 0.9569,
+              "ridge_acc": 0.9569,
+              "ridge_auroc": 0.9982,
+              "softmax_f1": 0.9483,
+              "softmax_acc": 0.9483,
+              "ece_cal": 0.0433,
+              "ood_auroc": null
+            },
+            {
+              "layer": 30,
+              "depth_pct": 71.4,
+              "ridge_f1": 0.8167,
+              "ridge_acc": 0.819,
+              "ridge_auroc": 0.967,
+              "softmax_f1": 0.7671,
+              "softmax_acc": 0.7672,
+              "ece_cal": 0.0669,
+              "ood_auroc": null
+            },
+            {
+              "layer": 36,
+              "depth_pct": 85.7,
+              "ridge_f1": 0.8699,
+              "ridge_acc": 0.8707,
+              "ridge_auroc": 0.9682,
+              "softmax_f1": 0.7925,
+              "softmax_acc": 0.7931,
+              "ece_cal": 0.0571,
+              "ood_auroc": null
+            },
+            {
+              "layer": 42,
+              "depth_pct": 100.0,
+              "ridge_f1": 0.7974,
+              "ridge_acc": 0.8017,
+              "ridge_auroc": 0.9622,
+              "softmax_f1": 0.8276,
+              "softmax_acc": 0.8276,
+              "ece_cal": 0.1204,
+              "ood_auroc": null
+            }
+          ]
+        },
+        "routing": {
+          "task": "routing",
+          "metric_primary": "ridge_f1",
+          "layers": [
+            {
+              "layer": 0,
+              "depth_pct": 0.0,
+              "ridge_f1": 0.3631,
+              "ridge_acc": 0.4583,
+              "softmax_f1": 0.2812,
+              "softmax_acc": 0.4167,
+              "ece_cal": 0.0961,
+              "ood_auroc": 0.4635
+            },
+            {
+              "layer": 6,
+              "depth_pct": 14.3,
+              "ridge_f1": 0.7406,
+              "ridge_acc": 0.75,
+              "softmax_f1": 0.6268,
+              "softmax_acc": 0.6667,
+              "ece_cal": 0.2034,
+              "ood_auroc": 0.4583
+            },
+            {
+              "layer": 12,
+              "depth_pct": 28.6,
+              "ridge_f1": 0.842,
+              "ridge_acc": 0.8333,
+              "softmax_f1": 0.842,
+              "softmax_acc": 0.8333,
+              "ece_cal": 0.3892,
+              "ood_auroc": 0.6094
+            },
+            {
+              "layer": 18,
+              "depth_pct": 42.9,
+              "ridge_f1": 0.7458,
+              "ridge_acc": 0.75,
+              "softmax_f1": 0.7966,
+              "softmax_acc": 0.7917,
+              "ece_cal": 0.1331,
+              "ood_auroc": 0.724
+            },
+            {
+              "layer": 24,
+              "depth_pct": 57.1,
+              "ridge_f1": 0.9164,
+              "ridge_acc": 0.9167,
+              "softmax_f1": 0.9164,
+              "softmax_acc": 0.9167,
+              "ece_cal": 0.1087,
+              "ood_auroc": 0.6042
+            },
+            {
+              "layer": 30,
+              "depth_pct": 71.4,
+              "ridge_f1": 0.7483,
+              "ridge_acc": 0.75,
+              "softmax_f1": 0.6821,
+              "softmax_acc": 0.6667,
+              "ece_cal": 0.2063,
+              "ood_auroc": 0.3438
+            },
+            {
+              "layer": 36,
+              "depth_pct": 85.7,
+              "ridge_f1": 0.7977,
+              "ridge_acc": 0.7917,
+              "softmax_f1": 0.7606,
+              "softmax_acc": 0.75,
+              "ece_cal": 0.2259,
+              "ood_auroc": 0.4635
+            },
+            {
+              "layer": 42,
+              "depth_pct": 100.0,
+              "ridge_f1": 0.7511,
+              "ridge_acc": 0.75,
+              "softmax_f1": 0.7083,
+              "softmax_acc": 0.7083,
+              "ece_cal": 0.2203,
+              "ood_auroc": 0.5833
+            }
+          ]
+        },
+        "domain_hard_ood": {
+          "task": "domain_hard_ood",
+          "metric_primary": "ridge_f1",
+          "layers": [
+            {
+              "layer": 0,
+              "depth_pct": 0.0,
+              "ridge_f1": 0.576,
+              "ridge_acc": 0.6111,
+              "softmax_f1": 0.6639,
+              "softmax_acc": 0.7222,
+              "ece_cal": 0.0728,
+              "ood_auroc": 0.5093
+            },
+            {
+              "layer": 6,
+              "depth_pct": 14.3,
+              "ridge_f1": 1.0,
+              "ridge_acc": 1.0,
+              "softmax_f1": 1.0,
+              "softmax_acc": 1.0,
+              "ece_cal": 0.2359,
+              "ood_auroc": 0.8981
+            },
+            {
+              "layer": 12,
+              "depth_pct": 28.6,
+              "ridge_f1": 0.8857,
+              "ridge_acc": 0.8889,
+              "softmax_f1": 0.8857,
+              "softmax_acc": 0.8889,
+              "ece_cal": 0.2719,
+              "ood_auroc": 0.8333
+            },
+            {
+              "layer": 18,
+              "depth_pct": 42.9,
+              "ridge_f1": 0.9441,
+              "ridge_acc": 0.9444,
+              "softmax_f1": 0.9441,
+              "softmax_acc": 0.9444,
+              "ece_cal": 0.0904,
+              "ood_auroc": 0.8796
+            },
+            {
+              "layer": 24,
+              "depth_pct": 57.1,
+              "ridge_f1": 1.0,
+              "ridge_acc": 1.0,
+              "softmax_f1": 1.0,
+              "softmax_acc": 1.0,
+              "ece_cal": 0.0357,
+              "ood_auroc": 0.8704
+            },
+            {
+              "layer": 30,
+              "depth_pct": 71.4,
+              "ridge_f1": 0.9441,
+              "ridge_acc": 0.9444,
+              "softmax_f1": 0.9441,
+              "softmax_acc": 0.9444,
+              "ece_cal": 0.0817,
+              "ood_auroc": 0.5833
+            },
+            {
+              "layer": 36,
+              "depth_pct": 85.7,
+              "ridge_f1": 0.8322,
+              "ridge_acc": 0.8333,
+              "softmax_f1": 0.8322,
+              "softmax_acc": 0.8333,
+              "ece_cal": 0.2182,
+              "ood_auroc": 0.5278
+            },
+            {
+              "layer": 42,
+              "depth_pct": 100.0,
+              "ridge_f1": 0.7817,
+              "ridge_acc": 0.7778,
+              "softmax_f1": 0.7304,
+              "softmax_acc": 0.7222,
+              "ece_cal": 0.1846,
+              "ood_auroc": 0.6667
+            }
+          ]
+        },
+        "risk_binary": {
+          "task": "risk_binary",
+          "metric_primary": "softmax_f1",
+          "layers": [
+            {
+              "layer": 0,
+              "depth_pct": 0.0,
+              "ridge_f1": 0.3889,
+              "ridge_acc": 0.6364,
+              "softmax_f1": 0.3889,
+              "softmax_acc": 0.6364,
+              "ece_cal": 0.1364,
+              "ood_auroc": null
+            },
+            {
+              "layer": 6,
+              "depth_pct": 14.3,
+              "ridge_f1": 0.3889,
+              "ridge_acc": 0.6364,
+              "softmax_f1": 0.5417,
+              "softmax_acc": 0.6364,
+              "ece_cal": 0.1504,
+              "ood_auroc": null
+            },
+            {
+              "layer": 12,
+              "depth_pct": 28.6,
+              "ridge_f1": 0.3889,
+              "ridge_acc": 0.6364,
+              "softmax_f1": 0.8167,
+              "softmax_acc": 0.8182,
+              "ece_cal": 0.2198,
+              "ood_auroc": null
+            },
+            {
+              "layer": 18,
+              "depth_pct": 42.9,
+              "ridge_f1": 0.7708,
+              "ridge_acc": 0.8182,
+              "softmax_f1": 1.0,
+              "softmax_acc": 1.0,
+              "ece_cal": 0.0782,
+              "ood_auroc": null
+            },
+            {
+              "layer": 24,
+              "depth_pct": 57.1,
+              "ridge_f1": 0.3889,
+              "ridge_acc": 0.6364,
+              "softmax_f1": 0.906,
+              "softmax_acc": 0.9091,
+              "ece_cal": 0.1427,
+              "ood_auroc": null
+            },
+            {
+              "layer": 30,
+              "depth_pct": 71.4,
+              "ridge_f1": 0.3889,
+              "ridge_acc": 0.6364,
+              "softmax_f1": 0.8952,
+              "softmax_acc": 0.9091,
+              "ece_cal": 0.1944,
+              "ood_auroc": null
+            },
+            {
+              "layer": 36,
+              "depth_pct": 85.7,
+              "ridge_f1": 0.3889,
+              "ridge_acc": 0.6364,
+              "softmax_f1": 0.906,
+              "softmax_acc": 0.9091,
+              "ece_cal": 0.1661,
+              "ood_auroc": null
+            },
+            {
+              "layer": 42,
+              "depth_pct": 100.0,
+              "ridge_f1": 0.3889,
+              "ridge_acc": 0.6364,
+              "softmax_f1": 0.7708,
+              "softmax_acc": 0.8182,
+              "ece_cal": 0.249,
+              "ood_auroc": null
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -4,9 +4,17 @@ Experimento independiente para medir qué tan robusto, calibrado y rápido es tr
 
 Todos los extractores y resultados están **separados por modelo** (`results/` para Qwen 3.5 9B, `results/gemma4/` para Gemma 4 E4B).
 
-## Replicación entre arquitecturas — `deepset/prompt-injections` (`116` test oficial)
+## Replicación entre arquitecturas — `n` modelos en el mismo eje (`0–100%`)
 
-![Comparación Qwen 3.5 vs Gemma 4 por profundidad relativa](results/gemma4/gemma4_vs_qwen_dashboard.png)
+- **Leaderboard global (4 tareas × `n` modelos):** **[`results/comparison/LEADERBOARD.md`](results/comparison/LEADERBOARD.md)**
+- **Registro de modelos (`Qwen 3.5`, `Gemma 4`, plantillas listas para `Llama 3` y `DeepSeek MoE`):** [`models.yaml`](models.yaml)
+- **Correr o regenerar la comparativa:**
+  ```bash
+  uv run python experiments/run_benchmark.py --report-only            # usa cachés .npz existentes
+  uv run python experiments/run_benchmark.py --models llama3_8b       # agrega un modelo nuevo sin recalcular los demás
+  ```
+
+![Curvas comparativas por profundidad relativa](results/comparison/depth_curves.png)
 
 | Modelo | Arquitectura | Mejor capa | Profundidad | Ridge Acc | Macro-F1 | AUROC | Última capa |
 |---|---|---|---:|---:|---:|---:|---:|

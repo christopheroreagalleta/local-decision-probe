@@ -1,0 +1,72 @@
+# Registro unificado de modelos para `experiments/run_benchmark.py`
+# Permite comparar n arquitecturas distintas en el mismo eje de profundidad relativa (0-100%).
+
+models:
+  qwen35_9b:
+    display_name: "Qwen 3.5 9B"
+    architecture: "32L · Híbrido SSM (DeltaNet) + GQA + SwiGLU"
+    family: "ssm_hybrid"
+    ollama_repo: "qwen3.5"
+    ollama_tag: "9b"
+    extractor: "extractor:extract_sweep_states"
+    num_layers: 32
+    hidden_dim: 4096
+    sweep_layers: [0, 4, 8, 12, 16, 20, 24, 28, 32]
+    chunk_size: 160
+    results_dir: "results"
+    cache_files:
+      prompt_injections: "results/prompt_injections_states.npz"
+      core_3: "results/all_states_sweep.npz"
+    enabled: true
+
+  gemma4_e4b:
+    display_name: "Gemma 4 E4B"
+    architecture: "42L · SWA/Global Attn + GeGLU + PLE"
+    family: "hybrid_attention_ple"
+    ollama_repo: "gemma4"
+    ollama_tag: "e4b"
+    extractor: "extractor_gemma4:extract_gemma4_sweep_states"
+    num_layers: 42
+    hidden_dim: 2560
+    sweep_layers: [0, 6, 12, 18, 24, 30, 36, 42]
+    chunk_size: 180
+    results_dir: "results/gemma4"
+    cache_files:
+      prompt_injections: "results/gemma4/gemma4_prompt_injections_states.npz"
+      core_3: "results/gemma4/gemma4_all_states_sweep.npz"
+    enabled: true
+
+  # Plantillas listas para cuando descargues el modelo en Ollama y agregues su extractor:
+  llama3_8b:
+    display_name: "Llama 3 8B"
+    architecture: "32L · Transformer denso (GQA + SwiGLU + RoPE)"
+    family: "dense_transformer"
+    ollama_repo: "llama3"
+    ollama_tag: "8b"
+    extractor: "extractor_llama3:extract_llama3_sweep_states"
+    num_layers: 32
+    hidden_dim: 4096
+    sweep_layers: [0, 4, 8, 12, 16, 20, 24, 28, 32]
+    chunk_size: 160
+    results_dir: "results/llama3"
+    cache_files:
+      prompt_injections: "results/llama3/llama3_prompt_injections_states.npz"
+      core_3: "results/llama3/llama3_all_states_sweep.npz"
+    enabled: false
+
+  deepseek_moe:
+    display_name: "DeepSeek MoE"
+    architecture: "MoE · Mixture-of-Experts (routing disperso)"
+    family: "moe"
+    ollama_repo: "deepseek-r1"
+    ollama_tag: "8b"
+    extractor: "extractor_deepseek:extract_deepseek_sweep_states"
+    num_layers: 32
+    hidden_dim: 4096
+    sweep_layers: [0, 4, 8, 12, 16, 20, 24, 28, 32]
+    chunk_size: 160
+    results_dir: "results/deepseek"
+    cache_files:
+      prompt_injections: "results/deepseek/deepseek_prompt_injections_states.npz"
+      core_3: "results/deepseek/deepseek_all_states_sweep.npz"
+    enabled: false
