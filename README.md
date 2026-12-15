@@ -10,7 +10,7 @@ Compara **`4` arquitecturas distintas** contra **`6` tareas** (`24` barridos com
 
 En **`20 de 24` pruebas (`83.3%`)**, cortar antes de la última capa empata o supera al final. En **Capa 0 (embedding)** las 4 familias empatan cerca del azar (`~47.8%–48.9%`).
 
-Reporte completo: **[`results/comparison/LEADERBOARD.md`](results/comparison/LEADERBOARD.md)** · Presentación interactiva (18 slides): **[GitHub Pages](https://christopherorea.github.io/qwen35-gguf-layer-flow/)**
+Reporte completo: **[`results/comparison/LEADERBOARD.md`](results/comparison/LEADERBOARD.md)** · Presentación interactiva (18 slides): **[GitHub Pages](https://christopherorea.github.io/qwen35-gguf-layer-flow/)** · Artículo: **[Medium](https://medium.com/@thcookieh/llms-decide-before-they-speak-what-i-found-after-opening-4-open-weight-models-on-a-single-laptop-e90bddde6965)**
 
 ![Curvas comparativas por profundidad relativa](results/comparison/depth_curves.png)
 
