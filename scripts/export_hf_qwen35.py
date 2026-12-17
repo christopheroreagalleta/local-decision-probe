@@ -281,8 +281,8 @@ print(dict(zip(cfg["classes"], np.round(probs, 3))))
 
 ## Related Repositories
 
-- **Benchmark & training code:** https://github.com/christopherorea/local-decision-probe
-- **Layer-by-layer dissection & interactive explorer:** https://github.com/christopherorea/qwen35-gguf-layer-flow
+- **Benchmark & training code:** https://github.com/christopheroreagalleta/local-decision-probe
+- **Layer-by-layer dissection & interactive explorer:** https://github.com/christopheroreagalleta/qwen35-gguf-layer-flow
 """
     (EXPORT_DIR / "README.md").write_text(model_card, encoding="utf-8")
     print(f"Exported clean bundle to {EXPORT_DIR}")

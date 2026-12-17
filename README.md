@@ -10,7 +10,7 @@ Compara **`4` arquitecturas distintas** contra **`6` tareas** (`24` barridos com
 
 En **`20 de 24` pruebas (`83.3%`)**, cortar antes de la última capa empata o supera al final. En **Capa 0 (embedding)** las 4 familias empatan cerca del azar (`~47.8%–48.9%`).
 
-Reporte completo: **[`results/comparison/LEADERBOARD.md`](results/comparison/LEADERBOARD.md)** · Presentación interactiva (18 slides): **[GitHub Pages](https://christopherorea.github.io/qwen35-gguf-layer-flow/)** · Artículo: **[Medium](https://medium.com/@thcookieh/llms-decide-before-they-speak-what-i-found-after-opening-4-open-weight-models-on-a-single-laptop-e90bddde6965)**
+Reporte completo: **[`results/comparison/LEADERBOARD.md`](results/comparison/LEADERBOARD.md)** · Presentación interactiva (18 slides): **[GitHub Pages](https://christopheroreagalleta.github.io/qwen35-gguf-layer-flow/)** · Artículo: **[Medium](https://medium.com/@thcookieh/llms-decide-before-they-speak-what-i-found-after-opening-4-open-weight-models-on-a-single-laptop-e90bddde6965)**
 
 ![Curvas comparativas por profundidad relativa](results/comparison/depth_curves.png)
 
@@ -120,8 +120,8 @@ uv run python scripts/run_benchmark.py --models llama3_8b --tasks sst2
 
 ## Repositorio hermano y modelos publicados
 
-- **Presentación visual en vivo (18 slides):** [`christopherorea.github.io/qwen35-gguf-layer-flow`](https://christopherorea.github.io/qwen35-gguf-layer-flow/)
-- **Explorador y análisis visual:** [`christopherorea/qwen35-gguf-layer-flow`](https://github.com/christopherorea/qwen35-gguf-layer-flow)
+- **Presentación visual en vivo (18 slides):** [`christopheroreagalleta.github.io/qwen35-gguf-layer-flow`](https://christopheroreagalleta.github.io/qwen35-gguf-layer-flow/)
+- **Explorador y análisis visual:** [`christopheroreagalleta/qwen35-gguf-layer-flow`](https://github.com/christopheroreagalleta/qwen35-gguf-layer-flow)
 - **Cabezas `.safetensors` en Hugging Face (4 familias completas):**
   - `Qwen 3.5 9B` (`L20`/`L16`): [`GalletaFeliz/qwen35-9b-decision-heads-l20`](https://huggingface.co/GalletaFeliz/qwen35-9b-decision-heads-l20)
   - `Gemma 4 E4B` (`L24`): [`GalletaFeliz/gemma4-e4b-decision-heads-l24`](https://huggingface.co/GalletaFeliz/gemma4-e4b-decision-heads-l24)

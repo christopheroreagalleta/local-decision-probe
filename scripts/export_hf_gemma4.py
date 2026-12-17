@@ -120,7 +120,7 @@ def main() -> None:
                 "softmax_temperature": round(sm_temp, 4),
             }
         },
-        "code_repo": "https://github.com/christopherorea/local-decision-probe",
+        "code_repo": "https://github.com/christopheroreagalleta/local-decision-probe",
         "qwen35_counterpart": "https://huggingface.co/GalletaFeliz/qwen35-9b-decision-heads-l20",
     }
     (EXPORT_DIR / "config.json").write_text(json.dumps(cfg, indent=2), encoding="utf-8")
@@ -187,7 +187,7 @@ Classes: `0 = benign`, `1 = injection`.
 
 ## Code & Reproduction
 
-- Repository: [christopherorea/local-decision-probe](https://github.com/christopherorea/local-decision-probe)
+- Repository: [christopheroreagalleta/local-decision-probe](https://github.com/christopheroreagalleta/local-decision-probe)
 - Extractor: `src/extractor_gemma4.py`
 - Benchmark: `experiments/benchmark_gemma4_vs_qwen.py`
 - Qwen 3.5 9B counterpart: [GalletaFeliz/qwen35-9b-decision-heads-l20](https://huggingface.co/GalletaFeliz/qwen35-9b-decision-heads-l20)

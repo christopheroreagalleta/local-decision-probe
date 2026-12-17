@@ -219,8 +219,8 @@ def export_model(model_id: str, repo_name: str, hf_token: str) -> None:
         "num_layers": num_layers,
         "hidden_dim": hidden_dim,
         "tasks": tasks_meta,
-        "code_repo": "https://github.com/christopherorea/local-decision-probe",
-        "leaderboard": "https://github.com/christopherorea/local-decision-probe/blob/main/results/comparison/LEADERBOARD.md",
+        "code_repo": "https://github.com/christopheroreagalleta/local-decision-probe",
+        "leaderboard": "https://github.com/christopheroreagalleta/local-decision-probe/blob/main/results/comparison/LEADERBOARD.md",
     }
     (export_dir / "config.json").write_text(json.dumps(cfg, indent=2, ensure_ascii=False), encoding="utf-8")
 
@@ -254,7 +254,7 @@ Calibrated linear decision heads trained on the optimal intermediate layer (`L*`
 
 ## Family Comparison
 
-Part of the 4-architecture study in [`christopherorea/local-decision-probe`](https://github.com/christopherorea/local-decision-probe):
+Part of the 4-architecture study in [`christopheroreagalleta/local-decision-probe`](https://github.com/christopheroreagalleta/local-decision-probe):
 - **Qwen 3.5 9B (`L20`/`L16`):** [`GalletaFeliz/qwen35-9b-decision-heads-l20`](https://huggingface.co/GalletaFeliz/qwen35-9b-decision-heads-l20)
 - **Gemma 4 E4B (`L24`):** [`GalletaFeliz/gemma4-e4b-decision-heads-l24`](https://huggingface.co/GalletaFeliz/gemma4-e4b-decision-heads-l24)
 - **Llama 3.1 8B:** [`GalletaFeliz/llama31-8b-decision-heads`](https://huggingface.co/GalletaFeliz/llama31-8b-decision-heads)
